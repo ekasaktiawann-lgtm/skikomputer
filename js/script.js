@@ -1,6 +1,7 @@
 (function () {
     "use strict";
 
+    var WA_PREFIX = "Halo SKI KOMPUTER, saya mau pesan: ";
     var WA_BASE_URL = "https://wa.me/6287775019348?text=Halo%20SKI%20KOMPUTER%2C%20saya%20mau%20pesan%3A%20";
 
     function buildWhatsAppUrl(extraText) {
@@ -51,7 +52,7 @@
         });
     }
 
-    // 2. Quick WhatsApp Order Form in Hero
+    // 2. Header Search / Quick WhatsApp Form
     var quickForm = document.getElementById("quick-wa-form");
     if (quickForm) {
         quickForm.addEventListener("submit", function (event) {
@@ -62,21 +63,95 @@
             var category = categoryInput ? categoryInput.value.trim() : "";
             var item = itemInput ? itemInput.value.trim() : "";
 
-            var details = item ? category + " - " + item : category;
+            var hasCategory = category && category !== "Semua Kategori";
+            var details = "";
+            if (hasCategory && item) {
+                details = category + " - " + item;
+            } else if (item) {
+                details = item;
+            } else if (hasCategory) {
+                details = category;
+            }
+
             openWhatsApp(details);
         });
     }
 
-    // 3. Product Card Quick Inquiry Buttons
-    var productButtons = document.querySelectorAll(".product-quick-btn");
-    productButtons.forEach(function (btn) {
+    // 3. Footer Quick WhatsApp Form
+    var footerForm = document.getElementById("footer-wa-form");
+    if (footerForm) {
+        footerForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+            var footerInput = document.getElementById("footer-item");
+            var item = footerInput ? footerInput.value.trim() : "";
+            openWhatsApp(item);
+        });
+    }
+
+    // 4. Product Card & Quick Topic Buttons
+    var quickButtons = document.querySelectorAll(".product-quick-btn, .card-chat-btn, .quick-topic-chip");
+    quickButtons.forEach(function (btn) {
         btn.addEventListener("click", function () {
             var productName = btn.getAttribute("data-product") || "";
             openWhatsApp(productName);
         });
     });
 
-    // 4. FAQ Accordion
+    // 5. Live WhatsApp Message Composer in #cara-pesan
+    var composerItem = document.getElementById("composer-item");
+    var composerQty = document.getElementById("composer-qty");
+    var composerPreview = document.getElementById("composer-preview");
+    var composerSend = document.getElementById("composer-send");
+    var composerCopy = document.getElementById("composer-copy");
+
+    function getComposerExtraText() {
+        var item = composerItem ? composerItem.value.trim() : "";
+        var qty = composerQty ? composerQty.value.trim() : "";
+        if (item && qty) {
+            return item + " (" + qty + ")";
+        }
+        if (item) {
+            return item;
+        }
+        if (qty) {
+            return qty;
+        }
+        return "";
+    }
+
+    function updateComposerPreview() {
+        if (!composerPreview) return;
+        var extra = getComposerExtraText();
+        composerPreview.textContent = WA_PREFIX + extra;
+    }
+
+    if (composerItem) {
+        composerItem.addEventListener("input", updateComposerPreview);
+    }
+    if (composerQty) {
+        composerQty.addEventListener("input", updateComposerPreview);
+    }
+    if (composerSend) {
+        composerSend.addEventListener("click", function () {
+            openWhatsApp(getComposerExtraText());
+        });
+    }
+    if (composerCopy) {
+        composerCopy.addEventListener("click", function () {
+            var fullText = WA_PREFIX + getComposerExtraText();
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(fullText).then(function () {
+                    var orig = composerCopy.textContent;
+                    composerCopy.textContent = "Tersalin!";
+                    setTimeout(function () {
+                        composerCopy.textContent = orig;
+                    }, 1800);
+                });
+            }
+        });
+    }
+
+    // 6. FAQ Accordion
     var faqItems = document.querySelectorAll(".faq-item");
     faqItems.forEach(function (item) {
         var button = item.querySelector(".faq-question");
@@ -99,12 +174,12 @@
         });
     });
 
-    // 5. Scroll Reveal
+    // 7. Scroll Reveal & Active Nav Highlight
     var revealElements = document.querySelectorAll(".reveal");
     if ("IntersectionObserver" in window && revealElements.length > 0) {
         document.documentElement.classList.add("js-ready");
 
-        var observer = new IntersectionObserver(
+        var revealObserver = new IntersectionObserver(
             function (entries, obs) {
                 entries.forEach(function (entry) {
                     if (entry.isIntersecting) {
@@ -117,7 +192,33 @@
         );
 
         revealElements.forEach(function (el) {
-            observer.observe(el);
+            revealObserver.observe(el);
+        });
+    }
+
+    if (siteNav && "IntersectionObserver" in window) {
+        var navLinks = Array.prototype.slice.call(siteNav.querySelectorAll("a[href^='#']"));
+        var sectionObserver = new IntersectionObserver(
+            function (entries) {
+                entries.forEach(function (entry) {
+                    if (!entry.isIntersecting) return;
+                    var id = entry.target.getAttribute("id");
+                    if (!id) return;
+                    navLinks.forEach(function (link) {
+                        link.classList.toggle("is-active", link.getAttribute("href") === "#" + id);
+                    });
+                });
+            },
+            { rootMargin: "-35% 0px -55% 0px" }
+        );
+
+        navLinks.forEach(function (link) {
+            var targetId = link.getAttribute("href");
+            if (!targetId) return;
+            var section = document.querySelector(targetId);
+            if (section) {
+                sectionObserver.observe(section);
+            }
         });
     }
 })();
