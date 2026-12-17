@@ -109,17 +109,29 @@ select {
     white-space: nowrap;
 }
 
-.utility-right a {
+.utility-right {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.utility-wa-tab {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     color: #f8fafc;
-    font-weight: 500;
+    font-size: 0.7rem;
+    font-weight: 600;
+    transition: background-color var(--transition), border-color var(--transition);
 }
 
-.utility-right a:hover {
-    text-decoration: underline;
-}
-
-.utility-sep {
-    opacity: 0.45;
+.utility-wa-tab:hover {
+    background: var(--brand-blue);
+    border-color: var(--brand-blue);
+    color: #fff;
 }
 
 /* 2. Two-Row Clean Header */
@@ -474,6 +486,56 @@ select {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
+}
+
+.wa-tabs-block {
+    margin-top: 18px;
+}
+
+.wa-tabs-label {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    margin-bottom: 8px;
+}
+
+.wa-tabs-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.wa-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid #cbd5e1;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink);
+    box-shadow: var(--shadow-sm);
+    transition: border-color var(--transition), background-color var(--transition), color var(--transition), transform var(--transition);
+}
+
+.wa-tab:hover,
+.wa-tab.is-active {
+    border-color: var(--brand-blue);
+    background: var(--brand-blue-soft);
+    color: var(--brand-blue);
+    transform: translateY(-1px);
+}
+
+.wa-tab-badge {
+    font-size: 0.66rem;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: var(--brand-blue);
+    color: #fff;
 }
 
 .hero-helper-note {
@@ -1047,6 +1109,51 @@ select {
     color: var(--ink-muted);
 }
 
+.composer-wa-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.composer-wa-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--ink-muted);
+    cursor: pointer;
+    text-align: left;
+    transition: border-color var(--transition), background-color var(--transition), color var(--transition);
+}
+
+.composer-wa-tab span {
+    font-size: 0.66rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.composer-wa-tab strong {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.composer-wa-tab:hover,
+.composer-wa-tab.is-active {
+    border-color: var(--brand-blue);
+    background: var(--brand-blue-soft);
+    color: var(--brand-blue);
+}
+
+.composer-wa-tab.is-active strong {
+    color: var(--brand-blue);
+}
+
 .composer-fields {
     display: grid;
     grid-template-columns: 1fr 120px;
@@ -1379,6 +1486,33 @@ select {
     color: #fff;
 }
 
+.footer-wa-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 4px;
+}
+
+.footer-wa-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #f8fafc;
+    font-size: 0.78rem;
+    font-weight: 600;
+    transition: background-color var(--transition), border-color var(--transition);
+}
+
+.footer-wa-tab:hover {
+    background: var(--brand-blue);
+    border-color: var(--brand-blue);
+    color: #fff;
+}
+
 .footer-bottom {
     padding-top: 20px;
     display: flex;
@@ -1565,7 +1699,8 @@ select {
         width: 100%;
     }
 
-    .composer-fields {
+    .composer-fields,
+    .composer-wa-tabs {
         grid-template-columns: 1fr;
     }
 

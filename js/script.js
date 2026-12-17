@@ -2,17 +2,19 @@
     "use strict";
 
     var WA_PREFIX = "Halo SKI KOMPUTER, saya mau pesan: ";
-    var WA_BASE_URL = "https://wa.me/6287775019348?text=Halo%20SKI%20KOMPUTER%2C%20saya%20mau%20pesan%3A%20";
+    var activeWaNumber = "6287775019348";
 
-    function buildWhatsAppUrl(extraText) {
+    function buildWhatsAppUrl(extraText, waNumber) {
+        var targetNumber = waNumber || activeWaNumber;
+        var baseUrl = "https://wa.me/" + targetNumber + "?text=Halo%20SKI%20KOMPUTER%2C%20saya%20mau%20pesan%3A%20";
         if (!extraText) {
-            return WA_BASE_URL;
+            return baseUrl;
         }
-        return WA_BASE_URL + encodeURIComponent(extraText);
+        return baseUrl + encodeURIComponent(extraText);
     }
 
-    function openWhatsApp(extraText) {
-        var url = buildWhatsAppUrl(extraText);
+    function openWhatsApp(extraText, waNumber) {
+        var url = buildWhatsAppUrl(extraText, waNumber);
         window.open(url, "_blank", "noopener,noreferrer");
     }
 
@@ -98,11 +100,26 @@
     });
 
     // 5. Live WhatsApp Message Composer in #cara-pesan
+    var composerTabs = document.querySelectorAll(".composer-wa-tab");
     var composerItem = document.getElementById("composer-item");
     var composerQty = document.getElementById("composer-qty");
     var composerPreview = document.getElementById("composer-preview");
     var composerSend = document.getElementById("composer-send");
     var composerCopy = document.getElementById("composer-copy");
+
+    composerTabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+            var num = tab.getAttribute("data-wa-number");
+            if (num) {
+                activeWaNumber = num;
+            }
+            composerTabs.forEach(function (other) {
+                var isCurrent = other === tab;
+                other.classList.toggle("is-active", isCurrent);
+                other.setAttribute("aria-selected", String(isCurrent));
+            });
+        });
+    });
 
     function getComposerExtraText() {
         var item = composerItem ? composerItem.value.trim() : "";
