@@ -54,6 +54,78 @@
         });
     }
 
+    // 1b. Hero Banner Auto-Slider
+    var heroSlider = document.getElementById("hero-slider");
+    if (heroSlider) {
+        var slides = heroSlider.querySelectorAll(".hero-slide");
+        var dots = heroSlider.querySelectorAll(".slider-dot");
+        var prevBtn = document.getElementById("hero-prev");
+        var nextBtn = document.getElementById("hero-next");
+        var currentSlide = 0;
+        var autoSlideTimer = null;
+
+        function goToSlide(index) {
+            if (slides.length === 0) return;
+            currentSlide = (index + slides.length) % slides.length;
+            slides.forEach(function (slide, idx) {
+                slide.classList.toggle("is-active", idx === currentSlide);
+            });
+            dots.forEach(function (dot, idx) {
+                var active = idx === currentSlide;
+                dot.classList.toggle("is-active", active);
+                dot.setAttribute("aria-selected", String(active));
+            });
+        }
+
+        function startAutoSlide() {
+            stopAutoSlide();
+            if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                return;
+            }
+            autoSlideTimer = setInterval(function () {
+                goToSlide(currentSlide + 1);
+            }, 5000);
+        }
+
+        function stopAutoSlide() {
+            if (autoSlideTimer) {
+                clearInterval(autoSlideTimer);
+                autoSlideTimer = null;
+            }
+        }
+
+        if (prevBtn) {
+            prevBtn.addEventListener("click", function () {
+                goToSlide(currentSlide - 1);
+                startAutoSlide();
+            });
+        }
+
+        if (nextBtn) {
+            nextBtn.addEventListener("click", function () {
+                goToSlide(currentSlide + 1);
+                startAutoSlide();
+            });
+        }
+
+        dots.forEach(function (dot) {
+            dot.addEventListener("click", function () {
+                var target = parseInt(dot.getAttribute("data-slide"), 10);
+                if (!isNaN(target)) {
+                    goToSlide(target);
+                    startAutoSlide();
+                }
+            });
+        });
+
+        heroSlider.addEventListener("mouseenter", stopAutoSlide);
+        heroSlider.addEventListener("mouseleave", startAutoSlide);
+        heroSlider.addEventListener("focusin", stopAutoSlide);
+        heroSlider.addEventListener("focusout", startAutoSlide);
+
+        startAutoSlide();
+    }
+
     // 2. Header Search / Quick WhatsApp Form
     var quickForm = document.getElementById("quick-wa-form");
     if (quickForm) {

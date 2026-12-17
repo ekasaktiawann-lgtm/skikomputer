@@ -435,10 +435,10 @@ select {
 
 .hero-grid {
     display: grid;
-    grid-template-columns: 0.95fr 1.05fr;
-    gap: 24px;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 32px;
     align-items: center;
-    padding: 40px 0 28px;
+    padding: 38px 0 30px;
 }
 
 .hero-eyebrow {
@@ -550,30 +550,217 @@ select {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 340px;
-    padding-bottom: 24px;
+}
+
+.hero-slider {
+    position: relative;
+    width: 100%;
+    max-width: 580px;
+}
+
+.hero-slides {
+    position: relative;
+}
+
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(18px) scale(0.98);
+    transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease;
+}
+
+.hero-slide.is-active {
+    position: relative;
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0) scale(1);
+    z-index: 2;
+}
+
+.hero-stage {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    background:
+        radial-gradient(circle at 50% 58%, rgba(21, 94, 239, 0.14) 0%, rgba(255, 255, 255, 0.96) 64%),
+        linear-gradient(180deg, #ffffff 0%, #f1f6ff 100%);
+    border: 1px solid rgba(203, 213, 225, 0.85);
+    box-shadow: 0 18px 36px rgba(15, 23, 42, 0.08);
+    padding: 14px 20px 22px;
+}
+
+.hero-stage::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    width: 68%;
+    height: 18px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.16) 0%, transparent 72%);
+    pointer-events: none;
+}
+
+.hero-stage-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.stage-tag {
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--brand-blue);
+    background: var(--brand-blue-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.stage-badge {
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.hero-stage-media {
+    position: relative;
+    z-index: 1;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
 }
 
 .hero-img-main {
-    width: 86%;
-    max-width: 440px;
+    width: auto;
+    max-width: 96%;
+    max-height: 280px;
+    object-fit: contain;
     height: auto;
     mix-blend-mode: multiply;
-    filter: drop-shadow(0 18px 26px rgba(15, 23, 42, 0.16));
+    filter: drop-shadow(0 18px 24px rgba(15, 23, 42, 0.18));
+    animation: heroFloat 5s ease-in-out infinite;
+}
+
+@keyframes heroFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+.hero-slider-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.slider-arrow {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid #cbd5e1;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 1.1rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.slider-arrow:hover {
+    background: var(--brand-blue);
+    border-color: var(--brand-blue);
+    color: #fff;
+}
+
+.slider-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.slider-dot {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background: #cbd5e1;
+    cursor: pointer;
+    transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.slider-dot.is-active {
+    width: 24px;
+    background: var(--brand-blue);
+}
+
+/* Marquee Ticker Strip */
+.hero-marquee {
+    overflow: hidden;
+    background: var(--navy-950);
+    color: #e2e8f0;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hero-marquee-track {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: max-content;
+    padding: 9px 0;
+    white-space: nowrap;
+    animation: marqueeScroll 32s linear infinite;
+}
+
+.hero-marquee:hover .hero-marquee-track {
+    animation-play-state: paused;
+}
+
+@keyframes marqueeScroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
 }
 
 .hero-chat-card {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: min(100%, 310px);
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(10px);
+    position: static;
+    width: 100%;
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 12px;
-    box-shadow: var(--shadow-md);
-    z-index: 3;
+    padding: 13px 15px;
+    box-shadow: var(--shadow-sm);
 }
 
 .chat-card-head {
@@ -1532,12 +1719,19 @@ select {
     text-decoration: underline;
 }
 
-/* Floating Friendly Chat Pill */
-.floating-wa {
+/* Floating Friendly Chat Pill + 3 Tab Nomor WhatsApp di bawahnya */
+.floating-wa-widget {
     position: fixed;
     right: 20px;
-    bottom: 20px;
+    bottom: 18px;
     z-index: 90;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.floating-wa {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -1554,6 +1748,39 @@ select {
 .floating-wa:hover {
     background: var(--brand-blue-hover);
     transform: translateY(-2px);
+}
+
+.floating-wa-tabs {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    width: 100%;
+    min-width: 178px;
+}
+
+.floating-wa-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border: 1px solid #cbd5e1;
+    color: var(--ink);
+    font-size: 0.74rem;
+    font-weight: 700;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+    transition: border-color var(--transition), background-color var(--transition), color var(--transition), transform var(--transition);
+}
+
+.floating-wa-tab:hover {
+    border-color: var(--brand-blue);
+    background: var(--brand-blue-soft);
+    color: var(--brand-blue);
+    transform: translateX(-2px);
 }
 
 /* Scroll Reveal */
@@ -1581,8 +1808,14 @@ select {
 
     .btn,
     .cat-card,
-    .step-card {
+    .step-card,
+    .hero-slide {
         transition: none;
+    }
+
+    .hero-img-main,
+    .hero-marquee-track {
+        animation: none;
     }
 }
 
@@ -1694,9 +1927,20 @@ select {
         padding-bottom: 0;
     }
 
-    .hero-chat-card {
-        position: static;
-        width: 100%;
+    .hero-stage {
+        padding: 12px 14px 18px;
+    }
+
+    .hero-stage-media {
+        height: 230px;
+    }
+
+    .hero-img-main {
+        max-height: 215px;
+    }
+
+    .hero-slider-controls {
+        justify-content: center;
     }
 
     .composer-fields,
@@ -1704,12 +1948,23 @@ select {
         grid-template-columns: 1fr;
     }
 
-    .floating-wa span {
-        display: none;
+    .floating-wa-widget {
+        right: 12px;
+        bottom: 12px;
     }
 
     .floating-wa {
-        padding: 13px;
+        padding: 10px 14px;
+        font-size: 0.78rem;
+    }
+
+    .floating-wa-tabs {
+        min-width: 158px;
+    }
+
+    .floating-wa-tab {
+        padding: 5px 8px;
+        font-size: 0.7rem;
     }
 
     .hero-actions .btn {
