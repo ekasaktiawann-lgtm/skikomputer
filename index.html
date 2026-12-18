@@ -414,8 +414,10 @@
                 <div class="category-cards-grid">
                     <article class="cat-card reveal">
                         <div class="cat-thumb">
-                            <img src="img/laptop-lenovo.png" alt="Laptop untuk sekolah, kuliah, dan kerja"
-                                loading="lazy">
+                            <img src="img/laptop-lenovo.png" alt="Lihat daftar laptop Acer, HP, Lenovo, dan Asus"
+                                loading="lazy" class="laptop-product-trigger" role="button" tabindex="0"
+                                aria-haspopup="dialog" aria-controls="laptop-brand-dialog"
+                                aria-label="Klik untuk melihat daftar merek laptop">
                         </div>
                         <span class="cat-hint">Konsultasi Spek</span>
                         <h3>Laptop</h3>
@@ -891,6 +893,25 @@
                 <span class="wa-tab-badge">WA 3</span>
                 <span>082338077219</span>
             </a>
+        </div>
+    </div>
+
+
+    <!-- Daftar Merek Laptop -->
+    <div class="laptop-dialog-backdrop" id="laptop-brand-dialog" role="dialog" aria-modal="true"
+        aria-labelledby="laptop-dialog-title" aria-hidden="true">
+        <div class="laptop-dialog">
+            <button type="button" class="laptop-dialog-close" aria-label="Tutup daftar laptop">&times;</button>
+            <span class="laptop-dialog-eyebrow">KATALOG LAPTOP</span>
+            <h2 id="laptop-dialog-title">Pilih Merek Laptop</h2>
+            <p>Pilih salah satu merek untuk menanyakan pilihan produk dan ketersediaan stok.</p>
+            <div class="laptop-brand-list">
+                <button type="button" class="laptop-brand-option" data-laptop-brand="Acer"><strong>Acer</strong><span>Lihat pilihan laptop Acer</span><span aria-hidden="true">&rarr;</span></button>
+                <button type="button" class="laptop-brand-option" data-laptop-brand="HP"><strong>HP</strong><span>Lihat pilihan laptop HP</span><span aria-hidden="true">&rarr;</span></button>
+                <button type="button" class="laptop-brand-option" data-laptop-brand="Lenovo"><strong>Lenovo</strong><span>Lihat pilihan laptop Lenovo</span><span aria-hidden="true">&rarr;</span></button>
+                <button type="button" class="laptop-brand-option" data-laptop-brand="Asus"><strong>Asus</strong><span>Lihat pilihan laptop Asus</span><span aria-hidden="true">&rarr;</span></button>
+            </div>
+            <p class="laptop-dialog-note">Daftar model, spesifikasi, dan harga dapat ditanyakan langsung kepada admin.</p>
         </div>
     </div>
 
