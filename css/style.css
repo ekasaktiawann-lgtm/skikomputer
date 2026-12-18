@@ -1971,3 +1971,37 @@ select {
         width: 100%;
     }
 }
+
+
+/* Dialog pilihan merek laptop */
+.laptop-product-trigger { cursor: pointer; }
+.laptop-product-trigger:focus-visible { outline: 3px solid var(--primary, #d92332); outline-offset: 4px; border-radius: 12px; }
+.laptop-dialog-backdrop {
+    position: fixed; inset: 0; z-index: 9999; display: none; align-items: center;
+    justify-content: center; padding: 20px; background: rgba(12, 20, 35, .72);
+}
+.laptop-dialog-backdrop.is-open { display: flex; }
+.laptop-dialog {
+    position: relative; width: min(100%, 480px); max-height: 90vh; overflow-y: auto;
+    padding: 30px; border-radius: 22px; background: #fff; color: #172033;
+    box-shadow: 0 24px 80px rgba(0,0,0,.28);
+}
+.laptop-dialog-close {
+    position: absolute; top: 12px; right: 16px; border: 0; background: transparent;
+    color: #64748b; font-size: 30px; line-height: 1; cursor: pointer;
+}
+.laptop-dialog-eyebrow { color: #d92332; font-size: 11px; font-weight: 800; letter-spacing: .14em; }
+.laptop-dialog h2 { margin: 8px 32px 8px 0; font-size: 25px; }
+.laptop-dialog > p { color: #64748b; font-size: 14px; line-height: 1.6; }
+.laptop-brand-list { display: grid; gap: 10px; margin: 22px 0 16px; }
+.laptop-brand-option {
+    display: grid; grid-template-columns: 90px 1fr 18px; align-items: center; gap: 10px;
+    width: 100%; padding: 15px 16px; border: 1px solid #e2e8f0; border-radius: 13px;
+    background: #fff; color: #172033; text-align: left; cursor: pointer; transition: .2s ease;
+}
+.laptop-brand-option:hover { border-color: #d92332; background: #fff7f7; transform: translateY(-1px); }
+.laptop-brand-option strong { font-size: 16px; }
+.laptop-brand-option span { color: #64748b; font-size: 12px; }
+.laptop-brand-option span:last-child { color: #d92332; font-size: 20px; }
+.laptop-dialog .laptop-dialog-note { margin-bottom: 0; font-size: 12px; }
+@media (max-width: 480px) { .laptop-dialog { padding: 25px 18px; } .laptop-brand-option { grid-template-columns: 72px 1fr 18px; } }
