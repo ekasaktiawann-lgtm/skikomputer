@@ -2005,3 +2005,9 @@ select {
 .laptop-brand-option span:last-child { color: #d92332; font-size: 20px; }
 .laptop-dialog .laptop-dialog-note { margin-bottom: 0; font-size: 12px; }
 @media (max-width: 480px) { .laptop-dialog { padding: 25px 18px; } .laptop-brand-option { grid-template-columns: 72px 1fr 18px; } }
+
+
+/* Gambar kategori laptop menuju halaman katalog */
+.laptop-category-link { display: block; width: 100%; height: 100%; cursor: pointer; }
+.laptop-category-link img { transition: transform .25s ease; }
+.laptop-category-link:hover img { transform: scale(1.04); }
