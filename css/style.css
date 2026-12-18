@@ -2007,7 +2007,62 @@ select {
 @media (max-width: 480px) { .laptop-dialog { padding: 25px 18px; } .laptop-brand-option { grid-template-columns: 72px 1fr 18px; } }
 
 
-/* Gambar kategori laptop menuju halaman katalog */
-.laptop-category-link { display: block; width: 100%; height: 100%; cursor: pointer; }
-.laptop-category-link img { transition: transform .25s ease; }
-.laptop-category-link:hover img { transform: scale(1.04); }
+/* Animasi petunjuk klik gambar laptop menuju halaman katalog */
+.laptop-category-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 8px;
+    cursor: pointer;
+    isolation: isolate;
+}
+.laptop-category-link img {
+    animation: laptopImageFloat 3s ease-in-out infinite;
+    transition: transform .35s ease, filter .35s ease;
+}
+.laptop-category-link::after {
+    content: "KLIK UNTUK LIHAT PRODUK  →";
+    position: absolute;
+    left: 50%;
+    bottom: 8px;
+    transform: translate(-50%, 8px);
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: rgba(21, 94, 239, .94);
+    color: #fff;
+    font-size: 10px;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: .035em;
+    white-space: nowrap;
+    opacity: 0;
+    box-shadow: 0 5px 16px rgba(21, 94, 239, .25);
+    transition: opacity .25s ease, transform .25s ease;
+    pointer-events: none;
+}
+.laptop-category-link:hover img,
+.laptop-category-link:focus-visible img {
+    transform: scale(1.08) translateY(-5px);
+    filter: drop-shadow(0 8px 10px rgba(21, 94, 239, .18));
+}
+.laptop-category-link:hover::after,
+.laptop-category-link:focus-visible::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+.laptop-category-link:focus-visible {
+    outline: 3px solid rgba(21, 94, 239, .45);
+    outline-offset: 3px;
+}
+@keyframes laptopImageFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .laptop-category-link img { animation: none; transition: none; }
+    .laptop-category-link::after { transition: none; }
+}
