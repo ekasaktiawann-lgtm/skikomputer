@@ -311,44 +311,5 @@
         });
     }
  
-    // Dialog daftar merek laptop saat gambar laptop pada kategori ditekan
-    var laptopTrigger = document.querySelector(".laptop-product-trigger");
-    var laptopDialog = document.getElementById("laptop-brand-dialog");
-    if (laptopTrigger && laptopDialog) {
-        var laptopClose = laptopDialog.querySelector(".laptop-dialog-close");
-        function openLaptopDialog() {
-            laptopDialog.classList.add("is-open");
-            laptopDialog.setAttribute("aria-hidden", "false");
-            document.body.style.overflow = "hidden";
-            if (laptopClose) laptopClose.focus();
-        }
-        function closeLaptopDialog() {
-            laptopDialog.classList.remove("is-open");
-            laptopDialog.setAttribute("aria-hidden", "true");
-            document.body.style.overflow = "";
-            laptopTrigger.focus();
-        }
-        laptopTrigger.addEventListener("click", openLaptopDialog);
-        laptopTrigger.addEventListener("keydown", function (event) {
-            if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                openLaptopDialog();
-            }
-        });
-        if (laptopClose) laptopClose.addEventListener("click", closeLaptopDialog);
-        laptopDialog.addEventListener("click", function (event) {
-            if (event.target === laptopDialog) closeLaptopDialog();
-        });
-        document.addEventListener("keydown", function (event) {
-            if (event.key === "Escape" && laptopDialog.classList.contains("is-open")) closeLaptopDialog();
-        });
-        laptopDialog.querySelectorAll("[data-laptop-brand]").forEach(function (button) {
-            button.addEventListener("click", function () {
-                var brand = button.getAttribute("data-laptop-brand");
-                var message = "Halo SKI KOMPUTER, saya ingin melihat daftar produk laptop merek " + brand + ". Mohon info model, spesifikasi, harga, dan stok yang tersedia.";
-                window.open("https://wa.me/6287775019348?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
-            });
-        });
-    }
 
 })();
