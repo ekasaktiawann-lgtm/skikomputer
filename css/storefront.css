@@ -141,3 +141,21 @@
  .hero-slider .slide-art-printer .photo-printer-large{top:0;height:64%;padding:11px}
  .hero-slider .slide-art-notebook .slide-photo{height:46%;padding:10px}
 }
+
+
+/* Trim excess white margins inside slider product photos and enlarge products */
+.hero-slider .slide-photo img{
+  transform:scale(1.22);
+  transform-origin:center center;
+}
+.hero-slider .slide-art-main .photo-laptop img{transform:scale(1.28)}
+.hero-slider .slide-art-main .photo-printer img{transform:scale(1.24)}
+.hero-slider .slide-art-printer .photo-printer-large img{transform:scale(1.30)}
+.hero-slider .slide-art-notebook .slide-photo img{transform:scale(1.27)}
+@media(max-width:650px){
+ .hero-slider .slide-photo img{transform:scale(1.18)}
+ .hero-slider .slide-art-main .photo-laptop img{transform:scale(1.23)}
+ .hero-slider .slide-art-main .photo-printer img{transform:scale(1.20)}
+ .hero-slider .slide-art-printer .photo-printer-large img{transform:scale(1.24)}
+ .hero-slider .slide-art-notebook .slide-photo img{transform:scale(1.20)}
+}
