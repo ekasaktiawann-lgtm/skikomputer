@@ -163,7 +163,7 @@
     }
 
     // 4. Product Card & Quick Topic Buttons
-    var quickButtons = document.querySelectorAll(".product-quick-btn, .card-chat-btn, .quick-topic-chip");
+    var quickButtons = document.querySelectorAll(".product-quick-btn, .card-chat-btn, .quick-topic-chip, .popular-ask");
     quickButtons.forEach(function (btn) {
         btn.addEventListener("click", function () {
             var productName = btn.getAttribute("data-product") || "";
