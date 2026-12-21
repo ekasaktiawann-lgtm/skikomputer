@@ -3217,3 +3217,12 @@ body{color:var(--store-ink);background:#fff}
   .site-nav a:focus-visible { background: #edf3ff; }
   .nav-toggle { flex: 0 0 auto; }
 }
+
+
+/* NAVIGATION — rapatkan jarak antar menu */
+@media (min-width: 721px) {
+  .site-nav {
+    justify-content: center;
+    gap: 22px;
+  }
+}
