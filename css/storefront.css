@@ -77,3 +77,27 @@
 .slider-count{margin-left:7px;color:#d8e0ef;font-size:10px;font-weight:800;letter-spacing:.1em}
 @media(max-width:900px){.hero-slider{height:520px}.hero-slider .hero-in{grid-template-columns:1fr 1fr;padding-top:38px;padding-bottom:70px}.hero-slider .hero-art{height:350px}.hero-slider h1{font-size:clamp(35px,5vw,48px)}}
 @media(max-width:650px){.hero-slider{height:690px;min-height:690px}.hero-slider .hero-in{display:grid;grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start;padding-top:32px;padding-bottom:65px;gap:0}.hero-slider .hero-copy{padding:0}.hero-slider h1{font-size:clamp(34px,9vw,45px);margin:16px 0 10px}.hero-slider .hero-copy>p{font-size:13px}.hero-slider .hero-ctas{margin-top:18px}.hero-slider .hero-address{margin-top:18px;font-size:11px}.hero-slider .hero-art{height:255px;min-height:255px;margin-top:5px}.slide-yellow{right:-23%;top:-30%;width:115%;height:165%}.slide-photo,.slide-mini{border-width:3px;border-radius:12px}.slider-controls{bottom:14px}.slider-arrow{width:30px;height:30px}.hero-slider .btn{min-height:42px}}
+
+
+/* Banner image visibility and responsive fit fix */
+.hero-slider{height:auto;min-height:600px}
+.hero-slider .hero-slides,.hero-slider .hero-slide{height:100%;min-height:600px}
+.hero-slider .hero-in{height:auto;min-height:600px;box-sizing:border-box}
+.hero-slider .hero-art{height:420px;min-height:360px;overflow:visible}
+.hero-slider .slide-photo,.hero-slider .slide-mini{box-sizing:border-box;padding:12px}
+.hero-slider .slide-photo img,.hero-slider .slide-mini img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center}
+.hero-slider .slide-art-notebook .slide-photo{padding:16px}
+@media(max-width:900px){
+ .hero-slider{min-height:570px}
+ .hero-slider .hero-slides,.hero-slider .hero-slide{min-height:570px}
+ .hero-slider .hero-in{min-height:570px}
+ .hero-slider .hero-art{height:350px;min-height:320px}
+}
+@media(max-width:650px){
+ .hero-slider{height:auto;min-height:760px}
+ .hero-slider .hero-slides,.hero-slider .hero-slide{height:100%;min-height:760px}
+ .hero-slider .hero-in{height:100%;min-height:760px;grid-template-rows:auto minmax(280px,1fr);padding-top:30px;padding-bottom:72px}
+ .hero-slider .hero-art{height:300px;min-height:280px;margin-top:8px}
+ .hero-slider .slide-photo,.hero-slider .slide-mini{padding:7px;border-width:3px}
+ .hero-slider .slide-art-notebook .slide-photo{padding:9px}
+}
