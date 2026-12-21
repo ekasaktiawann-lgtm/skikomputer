@@ -2162,3 +2162,124 @@ body { background:#fff; color:var(--ink); }
  .cat-card h3 { font-size:.82rem; }
  .cat-card p { font-size:.69rem; }
 }
+
+
+/* =========================================================
+   SKI KOMPUTER — CALOSA-INSPIRED RETAIL STYLE
+   Clean editorial layout, bold retail accents, product-first
+   ========================================================= */
+:root {
+  --primary:#e32935;
+  --primary-dark:#bd1e2b;
+  --primary-soft:#fff0f1;
+  --ink:#171717;
+  --ink-soft:#454545;
+  --surface:#ffffff;
+  --surface-alt:#f6f6f6;
+  --line:#e8e8e8;
+  --navy:#151515;
+}
+body { background:#fff; color:var(--ink); font-family:Inter,Arial,sans-serif; }
+a { text-decoration:none; }
+.top-utility { background:#171717; color:#f8f8f8; }
+.top-utility-inner { min-height:34px; }
+.utility-item { font-size:11px; letter-spacing:.01em; }
+.site-header { background:#fff; box-shadow:0 5px 22px rgba(0,0,0,.055); }
+.header-main-inner { min-height:82px; gap:24px; }
+.brand-icon { background:#fff0f1; border-radius:14px; }
+.brand-title { color:#171717; font-weight:900; letter-spacing:-.06em; }
+.brand-blue { color:#e32935; }
+.brand-sub { color:#737373; }
+.header-search { border:1px solid #e5e5e5; border-radius:8px; background:#f8f8f8; overflow:hidden; }
+.header-search input { min-width:0; padding:13px 15px; }
+.header-search select { border-left:1px solid #e5e5e5; }
+.search-submit { background:#e32935; border-radius:0; min-height:44px; }
+.search-submit:hover { background:#bd1e2b; }
+.header-subnav { border-top:1px solid #eee; }
+.header-subnav-inner { min-height:46px; }
+.site-nav { width:100%; justify-content:space-between; gap:18px; }
+.site-nav a { color:#333; font-size:11px; font-weight:800; letter-spacing:.035em; }
+.site-nav a:hover,.site-nav a.is-active { color:#e32935; }
+.hero { position:relative; overflow:hidden; background:linear-gradient(112deg,#f6f6f6 0%,#fff 52%,#fbeaec 100%); }
+.hero::after { content:""; position:absolute; width:390px; height:390px; right:-100px; top:-170px; border-radius:50%; background:rgba(227,41,53,.07); pointer-events:none; }
+.hero-grid { position:relative; z-index:1; grid-template-columns:.9fr 1.1fr; gap:30px; padding:56px 0 46px; }
+.hero-eyebrow { color:#d32935; font-size:11px; font-weight:900; letter-spacing:.11em; }
+.live-dot { background:#e32935; }
+.hero h1 { color:#171717; font-size:clamp(2.35rem,4.4vw,3.7rem); font-weight:900; line-height:1.03; letter-spacing:-.065em; }
+.hero .text-accent { color:#e32935; }
+.hero-sub { max-width:47ch; color:#555; font-size:15px; line-height:1.75; }
+.hero-actions { gap:11px; }
+.btn-primary { background:#e32935; border-color:#e32935; box-shadow:0 7px 18px rgba(227,41,53,.18); }
+.btn-primary:hover { background:#bd1e2b; border-color:#bd1e2b; transform:translateY(-2px); }
+.btn-outline { border-color:#cfcfcf; color:#222; background:#fff; }
+.btn-outline:hover { border-color:#e32935; color:#e32935; }
+.hero-helper-note { color:#777; font-size:12px; }
+.hero-stage { border:1px solid rgba(255,255,255,.9); border-radius:18px; background:linear-gradient(145deg,#fff,#f5f5f5); box-shadow:0 22px 60px rgba(0,0,0,.12); }
+.hero-stage-media { min-height:300px; }
+.hero-img-main { filter:drop-shadow(0 18px 22px rgba(0,0,0,.18)); }
+.hero-chat-card { border:1px solid #eee; border-radius:12px; box-shadow:0 10px 25px rgba(0,0,0,.07); }
+.hero-marquee { background:#171717; color:#fff; }
+.section { padding:54px 0; }
+.section-alt { background:#f7f7f7; }
+.section-head-center h2,.section-head-row h2 { color:#171717; font-size:clamp(1.15rem,2vw,1.5rem); font-weight:900; letter-spacing:-.04em; }
+.section-head-center h2::after { background:#e32935; }
+.section-lead { color:#737373; }
+#produk .category-cards-grid { grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px; }
+.cat-card { border:1px solid #ededed; border-radius:12px; background:#fff; padding:13px; box-shadow:0 4px 15px rgba(0,0,0,.035); transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease; }
+.cat-card:hover { transform:translateY(-5px); border-color:#f1a3a8; box-shadow:0 15px 30px rgba(0,0,0,.09); }
+.cat-thumb { height:136px; border-radius:8px; background:#f7f7f7; padding:10px; }
+.cat-thumb img { max-height:116px; object-fit:contain; }
+.cat-hint { color:#e32935; font-size:10px; font-weight:900; letter-spacing:.08em; }
+.cat-card h3 { color:#171717; font-weight:850; font-size:15px; }
+.cat-card p { color:#777; font-size:12px; line-height:1.55; }
+.card-chat-btn { border-radius:7px; background:#fff0f1; color:#c51f2b; border:1px solid #ffd6d9; font-weight:800; }
+.card-chat-btn:hover { background:#e32935; color:#fff; }
+.quick-topics-box { border:1px solid #eee; border-radius:12px; background:#fafafa; }
+.quick-topic-chip { border-radius:999px; }
+.section-banner { padding:8px 0 30px; }
+.dark-spotlight { border-radius:16px; background:linear-gradient(120deg,#171717,#292929); box-shadow:0 18px 38px rgba(0,0,0,.15); }
+.spotlight-eyebrow,.pain-num { color:#ff777f; }
+.text-blue-light { color:#ff747c; }
+.why-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.why-card { border:1px solid #eee; border-radius:12px; background:#fff; padding:18px; }
+.why-icon { background:#fff0f1; color:#e32935; }
+.step-card,.composer-card { border:1px solid #eee; border-radius:12px; }
+.step-icon-box { background:#fff0f1; color:#e32935; }
+.faq-item { border-color:#eee; }
+.faq-question:hover { color:#e32935; }
+.faq-item.is-open .faq-question { color:#e32935; }
+.site-footer { background:#151515; color:#fff; }
+.footer-cta-card { border:1px solid rgba(255,255,255,.1); border-radius:14px; background:linear-gradient(110deg,#242424,#111); }
+.footer-cta-card h2,.footer-brand-col .brand-title { color:#fff; }
+.footer-cta-card p,.footer-col p,.footer-col a { color:#c4c4c4; }
+.footer-cta-card .cta-icon-box { background:#e32935; color:#fff; }
+.floating-wa { background:#e32935; box-shadow:0 12px 28px rgba(227,41,53,.3); }
+.floating-wa:hover { background:#bd1e2b; }
+@media(max-width:1050px) {
+ #produk .category-cards-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+ .site-nav { justify-content:flex-start; flex-wrap:wrap; }
+}
+@media(max-width:900px) {
+ .hero-grid { grid-template-columns:1fr; padding:42px 0 36px; }
+ .hero-content { max-width:700px; }
+ .hero-visual { width:100%; max-width:700px; margin:0 auto; }
+}
+@media(max-width:700px) {
+ .header-main-inner { min-height:70px; }
+ .hero h1 { font-size:2.35rem; }
+ .hero-grid { padding:34px 0 30px; }
+ #produk .category-cards-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+ .cat-card { padding:10px; }
+ .cat-thumb { height:112px; }
+ .section { padding:40px 0; }
+ .why-grid { grid-template-columns:1fr; }
+}
+@media(max-width:420px) {
+ .hero h1 { font-size:2rem; }
+ .cat-thumb { height:95px; }
+ .cat-card h3 { font-size:13px; }
+ .cat-card p { font-size:11px; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .cat-card,.btn-primary { transition:none; }
+}
