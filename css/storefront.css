@@ -197,8 +197,8 @@
 .slider-dot.is-active{width:21px;background:#ffcf19;border-color:#ffcf19}
 .slider-count{color:#fff;font-size:9px;font-weight:800;letter-spacing:.1em;line-height:1}
 @media(max-width:650px){
-  .hero-slider{width:94%;max-width:520px;margin:10px auto;border-radius:8px}
-  .hero-slides{height:clamp(105px,30vw,130px);aspect-ratio:auto}
+  .hero-slider{width:94%;max-width:520px;margin:0 auto;border-radius:8px;background:transparent}
+  .hero-slides{height:clamp(105px,30vw,130px);aspect-ratio:auto;background:transparent}
   .hero-slide img{object-fit:contain}
   .slider-arrow{width:25px;height:30px;font-size:20px}
   .slider-prev{left:5px}.slider-next{right:5px}
