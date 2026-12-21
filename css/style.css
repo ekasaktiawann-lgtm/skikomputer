@@ -3173,3 +3173,47 @@ body{color:var(--store-ink);background:#fff}
  #produk .category-cards-grid .cat-card h3{font-size:12px}
  #produk .category-cards-grid .cat-card p{font-size:9px}
 }
+
+
+/* MOBILE NAVIGATION — compact hamburger menu without horizontal overlap */
+@media (max-width: 720px) {
+  .header-subnav { position: relative; z-index: 30; }
+  .header-subnav-inner { overflow: visible; }
+  .site-nav,
+  .site-nav.is-open {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 2px;
+    padding: 8px 14px 12px;
+    margin: 0;
+    background: #fff;
+    border-top: 1px solid #edf0f5;
+    border-bottom: 1px solid #e3e8f0;
+    box-shadow: 0 12px 24px rgba(12,29,59,.14);
+    overflow: visible;
+  }
+  .site-nav.is-open { display: flex; }
+  .site-nav a {
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 9px 12px;
+    border-radius: 7px;
+    font-size: 12px;
+    line-height: 1.2;
+    white-space: normal;
+  }
+  .site-nav a:active,
+  .site-nav a:focus-visible { background: #edf3ff; }
+  .nav-toggle { flex: 0 0 auto; }
+}
