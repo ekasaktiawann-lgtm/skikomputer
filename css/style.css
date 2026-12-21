@@ -2283,3 +2283,131 @@ a { text-decoration:none; }
 @media(prefers-reduced-motion:reduce) {
  .cat-card,.btn-primary { transition:none; }
 }
+
+
+/* =========================================================
+   BAGJAPRINT-INSPIRED PAGE LAYOUT — SKI KOMPUTER
+   Focus: search-first navigation, category shortcuts,
+   editorial hero, catalog grid, trust/process sections.
+   ========================================================= */
+:root {
+  --primary:#e32935;
+  --primary-dark:#bd1e2b;
+  --primary-soft:#fff1f2;
+  --ink:#191919;
+  --muted:#686868;
+  --line:#e9e9e9;
+  --surface-alt:#f7f7f8;
+}
+html { scroll-behavior:smooth; scroll-padding-top:125px; }
+.container { width:min(1200px,calc(100% - 44px)); }
+.top-utility { background:#151515; }
+.site-header { position:sticky; top:0; z-index:1000; }
+.header-main-inner { min-height:76px; }
+.header-search { max-width:620px; flex:1; box-shadow:0 3px 12px rgba(0,0,0,.035); }
+.header-subnav { background:#fff; }
+.header-subnav-inner { min-height:48px; }
+.site-nav { justify-content:center; gap:clamp(14px,2.4vw,34px); }
+.site-nav a { position:relative; padding:15px 0; white-space:nowrap; }
+.site-nav a.is-active::after,.site-nav a:hover::after {
+  content:""; position:absolute; left:0; right:0; bottom:7px; height:2px;
+  border-radius:2px; background:#e32935;
+}
+.hero { background:linear-gradient(110deg,#f7f7f7 0%,#fff 58%,#fff0f1 100%); }
+.hero-grid { min-height:440px; align-items:center; padding:58px 0 48px; }
+.hero h1 { max-width:640px; font-size:clamp(2.5rem,4.8vw,4rem); }
+.hero-sub { font-size:15px; max-width:48ch; }
+.hero-stage { background:#fff; border:1px solid #eee; border-radius:16px; }
+.hero-chat-card { background:#fff; }
+.hero-marquee { padding:12px 0; font-size:12px; font-weight:750; letter-spacing:.035em; }
+main { display:flex; flex-direction:column; }
+main > #hero { order:1; }
+main > #produk { order:2; }
+main > #masalah { order:3; }
+main > #keunggulan { order:4; }
+main > #cara-pesan { order:5; }
+main > #tanya-jawab { order:6; }
+#produk { background:#fff; }
+#produk.section { padding:44px 0 56px; }
+#produk .section-head-center { margin-bottom:22px; }
+#produk .section-head-center h2 { font-size:clamp(1.35rem,2.2vw,1.8rem); }
+#produk .category-cards-grid {
+  display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:16px;
+}
+#produk .cat-card {
+  min-width:0; overflow:hidden; border:1px solid #e9e9e9; border-radius:13px;
+  padding:12px; background:#fff; box-shadow:0 5px 18px rgba(0,0,0,.035);
+}
+#produk .cat-thumb {
+  height:148px; border-radius:9px; background:linear-gradient(145deg,#f8f8f8,#f0f0f0);
+  display:grid; place-items:center; overflow:hidden;
+}
+#produk .cat-thumb img { width:100%; height:100%; max-height:130px; object-fit:contain; }
+#produk .cat-card h3 { margin:12px 0 5px; font-size:15px; font-weight:850; }
+#produk .cat-card p { min-height:34px; color:#777; font-size:12px; line-height:1.5; }
+#produk .cat-hint { display:inline-flex; margin-top:6px; color:#d52a35; font-size:10px; }
+.quick-topics-box {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:9px;
+  margin:22px auto 0; padding:14px 16px; border:1px solid #eee; border-radius:12px;
+  background:#fafafa;
+}
+.quick-topics-box > * { margin:0; }
+.quick-topic-chip { border:1px solid #e7e7e7; background:#fff; color:#333; }
+.quick-topic-chip:hover { border-color:#e32935; color:#e32935; }
+#masalah,#keunggulan,#cara-pesan,#tanya-jawab { padding:54px 0; }
+#masalah { background:#f7f7f8; }
+#keunggulan { background:#fff; }
+#cara-pesan { background:#f7f7f8; }
+#tanya-jawab { background:#fff; }
+#masalah .dark-spotlight {
+  border-radius:18px; background:linear-gradient(115deg,#171717,#303030);
+  padding:clamp(24px,4vw,44px); overflow:hidden;
+}
+#keunggulan .why-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+#keunggulan .why-card {
+  min-height:112px; display:flex; align-items:flex-start; gap:14px;
+  border:1px solid #ececec; border-radius:13px; padding:20px; background:#fff;
+  box-shadow:0 4px 16px rgba(0,0,0,.025);
+}
+#cara-pesan .step-card {
+  border:1px solid #e8e8e8; border-radius:14px; background:#fff;
+  box-shadow:0 5px 18px rgba(0,0,0,.035);
+}
+#cara-pesan .composer-card {
+  border:1px solid #e8e8e8; border-radius:15px; background:#fff;
+}
+#tanya-jawab .faq-list { border-top:1px solid #e8e8e8; }
+#tanya-jawab .faq-item { border-bottom:1px solid #e8e8e8; }
+.site-footer { background:#151515; }
+.footer-columns { gap:34px; }
+.floating-wa-widget { z-index:1100; }
+.floating-wa { border-radius:999px; }
+@media(max-width:1050px) {
+  .container { width:min(100% - 34px,1200px); }
+  #produk .category-cards-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .site-nav { gap:18px; }
+}
+@media(max-width:760px) {
+  html { scroll-padding-top:90px; }
+  .site-header { position:relative; }
+  .header-main-inner { flex-wrap:wrap; padding-top:12px; padding-bottom:12px; }
+  .header-search { order:3; flex:0 0 100%; max-width:none; }
+  .header-subnav-inner { overflow-x:auto; }
+  .site-nav { width:max-content; min-width:100%; justify-content:flex-start; gap:22px; }
+  .site-nav a { font-size:10px; }
+  .hero-grid { min-height:0; padding:36px 0 30px; }
+  .hero h1 { font-size:clamp(2.15rem,8vw,3rem); }
+  #produk.section { padding:36px 0 42px; }
+  #produk .category-cards-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  #produk .cat-thumb { height:116px; }
+  #masalah,#keunggulan,#cara-pesan,#tanya-jawab { padding:38px 0; }
+  #keunggulan .why-grid { grid-template-columns:1fr; }
+}
+@media(max-width:420px) {
+  .container { width:calc(100% - 28px); }
+  .utility-center { display:none; }
+  #produk .cat-card { padding:9px; }
+  #produk .cat-thumb { height:100px; }
+  #produk .cat-card h3 { font-size:13px; }
+  #produk .cat-card p { font-size:11px; }
+}
