@@ -161,3 +161,22 @@
 }
 
 /* Vercel production redeploy trigger: 2026-12-21 */
+
+
+/* Full-image hero slider */
+.hero-image-slider{position:relative;overflow:hidden;background:#0b1730}
+.hero-image-slider .hero-slides{position:relative;width:100%;max-width:none;margin:0}
+.hero-image-slider .hero-slide{display:none;width:100%;padding:0;margin:0}
+.hero-image-slider .hero-slide.is-active{display:block}
+.hero-image-slider .hero-image-link{display:block;width:100%;line-height:0}
+.hero-image-slider .hero-image-link img{display:block;width:100%;height:auto;aspect-ratio:2048/796;object-fit:cover;object-position:center}
+.hero-image-slider .slider-controls{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:5;display:flex;align-items:center;justify-content:center;gap:12px}
+.hero-image-slider .slider-arrow{width:40px;height:40px;border:1px solid rgba(255,255,255,.65);border-radius:50%;background:rgba(8,20,43,.72);color:#fff;font-size:25px;cursor:pointer}
+.hero-image-slider .slider-dot{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.55);cursor:pointer}
+.hero-image-slider .slider-dot.is-active{width:25px;border-radius:8px;background:#ffca19}
+.hero-image-slider .slider-count{color:#fff;font-size:12px;font-weight:700}
+@media(max-width:650px){
+ .hero-image-slider .hero-image-link img{aspect-ratio:2048/796;object-fit:cover}
+ .hero-image-slider .slider-controls{bottom:8px;gap:8px}
+ .hero-image-slider .slider-arrow{width:32px;height:32px;font-size:20px}
+}
