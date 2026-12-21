@@ -2846,3 +2846,7 @@ body { color:var(--ski-ink); background:#fff; }
  #produk .cat-card .card-chat-btn { font-size:8px; }
 }
 @media(prefers-reduced-motion:reduce) { #produk .cat-card,#produk .cat-card .cat-thumb img { transition:none; } }
+
+
+/* Cache-busted deployment verification marker */
+#produk.section .category-cards-grid { visibility:visible; }
