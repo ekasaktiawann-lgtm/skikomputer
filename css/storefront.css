@@ -256,3 +256,19 @@
   background:#fff8f0;
   color:#9a4300;
 }
+
+
+/* Compact orange product panels on mobile */
+@media(max-width:650px){
+  .products .product-visual{
+    height:190px;
+    padding:9px;
+  }
+  .products .product-visual img{
+    width:170px!important;
+    height:170px!important;
+    max-width:100%!important;
+    max-height:100%!important;
+  }
+  .products .product-symbol>div{font-size:54px}
+}
