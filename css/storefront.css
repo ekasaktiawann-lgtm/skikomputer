@@ -220,3 +220,8 @@
   .slider-count{font-size:7px}
 }
 @media(prefers-reduced-motion:reduce){.hero-slide,.slider-dot{transition:none}}
+
+
+/* Increase price text visibility across every product card */
+.product-bottom>b{font-size:17px;font-weight:800;line-height:1.35;color:#1749b8;letter-spacing:-.02em}
+@media(max-width:650px){.product-bottom>b{font-size:17px}}
