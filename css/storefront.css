@@ -225,3 +225,34 @@
 /* Increase price text visibility across every product card */
 .product-bottom>b{font-size:17px;font-weight:800;line-height:1.35;color:#1749b8;letter-spacing:-.02em}
 @media(max-width:650px){.product-bottom>b{font-size:17px}}
+
+
+/* Orange product cards and image panels across the entire catalog */
+.products .product-card{
+  background:#fff0df;
+  border-color:#f5a04f;
+}
+.products .product-visual{
+  background:#f58220;
+}
+.products .product-info{
+  background:#fff0df;
+}
+.products .product-bottom{
+  border-top-color:#f5c18f;
+}
+.products .product-bottom>b{
+  color:#9a4300;
+}
+.products .add-cart{
+  background:#ffe0bd;
+  color:#8c3b00;
+}
+.products .add-cart:hover{
+  background:#9a4300;
+  color:#fff;
+}
+.products .product-tag{
+  background:#fff8f0;
+  color:#9a4300;
+}
