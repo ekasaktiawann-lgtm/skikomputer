@@ -227,37 +227,37 @@
 @media(max-width:650px){.product-bottom>b{font-size:17px}}
 
 
-/* Light-grey product cards and image panels across the entire catalog */
+/* Light-orange product cards and image panels across the entire catalog */
 .products .product-card{
-  background:#e5e7eb;
-  border-color:#d1d5db;
+  background:#fff0df;
+  border-color:#f2d2b3;
 }
 .products .product-visual{
-  background:#f1f2f4;
+  background:#ffe4c7;
 }
 .products .product-info{
-  background:#e5e7eb;
+  background:#fff0df;
 }
-.products .product-info>small{color:#68717d}
-.products .product-info h3{color:#202833}
-.products .product-info p{color:#59636f}
+.products .product-info>small{color:#8b6848}
+.products .product-info h3{color:#382719}
+.products .product-info p{color:#765c43}
 .products .product-bottom{
-  border-top-color:#cbd0d7;
+  border-top-color:#f0d1b2;
 }
 .products .product-bottom>b{
-  color:#202833;
+  color:#382719;
 }
 .products .add-cart{
-  background:#cbd0d7;
-  color:#202833;
+  background:#f3d0aa;
+  color:#50351d;
 }
 .products .add-cart:hover{
-  background:#aeb6c0;
-  color:#202833;
+  background:#e9b982;
+  color:#382719;
 }
 .products .product-tag{
-  background:#fff;
-  color:#303840;
+  background:#fffaf4;
+  color:#684321;
 }
 
 
