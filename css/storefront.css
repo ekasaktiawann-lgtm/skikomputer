@@ -227,38 +227,41 @@
 @media(max-width:650px){.product-bottom>b{font-size:17px}}
 
 
-/* Orange product cards and image panels across the entire catalog */
+/* Dark-grey product cards and image panels across the entire catalog */
 .products .product-card{
-  background:#fff0df;
-  border-color:#f5a04f;
+  background:#2b3036;
+  border-color:#50575f;
 }
 .products .product-visual{
-  background:#f58220;
+  background:#3a4047;
 }
 .products .product-info{
-  background:#fff0df;
+  background:#2b3036;
 }
+.products .product-info>small{color:#b5bec8}
+.products .product-info h3{color:#f3f5f7}
+.products .product-info p{color:#c0c7cf}
 .products .product-bottom{
-  border-top-color:#f5c18f;
+  border-top-color:#50575f;
 }
 .products .product-bottom>b{
-  color:#9a4300;
+  color:#f3f5f7;
 }
 .products .add-cart{
-  background:#ffe0bd;
-  color:#8c3b00;
+  background:#505963;
+  color:#fff;
 }
 .products .add-cart:hover{
-  background:#9a4300;
+  background:#707b86;
   color:#fff;
 }
 .products .product-tag{
-  background:#fff8f0;
-  color:#9a4300;
+  background:#e4e8ec;
+  color:#303840;
 }
 
 
-/* Compact orange product panels on mobile */
+/* Compact dark-grey product panels on mobile */
 @media(max-width:650px){
   .products .product-visual{
     height:190px;
