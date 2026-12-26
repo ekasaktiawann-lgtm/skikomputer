@@ -373,3 +373,59 @@
     radial-gradient(ellipse at 88% 82%,rgba(191,214,255,.68) 0,rgba(191,214,255,0) 48%),
     linear-gradient(135deg,#edf3fc 0%,#e4ebf6 48%,#f5f7fb 100%)}
 }
+
+
+/* Illustrated category tiles */
+.category-card{
+  min-height:190px;
+  padding:20px;
+  border-radius:15px;
+  border-color:#e0e8f5;
+  background:linear-gradient(145deg,#fbfdff 0%,#edf3fc 100%);
+}
+.category-card:before{
+  content:"";
+  position:absolute;
+  width:150px;height:150px;
+  right:-28px;top:-38px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(183,207,248,.52),rgba(183,207,248,0) 70%);
+  transition:transform .3s ease;
+}
+.category-card:hover:before{transform:scale(1.18)}
+.category-art{
+  position:absolute;
+  z-index:1;
+  top:14px;right:12px;
+  width:142px;height:112px;
+  display:grid;place-items:center;
+  pointer-events:none;
+}
+.category-art svg{
+  width:100%;height:100%;
+  overflow:visible;
+  filter:drop-shadow(0 9px 8px rgba(38,65,110,.14));
+  transition:transform .3s ease;
+}
+.category-card:hover .category-art svg{transform:translateY(-5px) rotate(-2deg)}
+.category-card b,.category-card small,.cat-arrow{position:relative;z-index:2}
+.category-card b{font-size:14px}
+.category-card small{font-size:10px}
+.category-card .cat-arrow{
+  right:0;bottom:0;
+  width:27px;height:27px;
+  display:grid;place-items:center;
+  border-radius:50%;
+  background:#fff;
+  box-shadow:0 4px 12px rgba(30,55,95,.08);
+}
+.cat-icon{display:none}
+@media(max-width:900px){
+  .category-art{width:126px;height:100px;right:8px}
+}
+@media(max-width:650px){
+  .category-card{min-height:158px;padding:14px;border-radius:13px}
+  .category-art{width:112px;height:88px;top:9px;right:4px}
+  .category-card b{font-size:12px}
+  .category-card small{font-size:9px}
+}
