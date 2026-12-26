@@ -429,8 +429,3 @@
   .category-card b{font-size:12px}
   .category-card small{font-size:9px}
 }
-
-
-/* Real product photos in category tiles */
-.category-art img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 9px 8px rgba(38,65,110,.18));transition:transform .3s ease}
-.category-card:hover .category-art img{transform:translateY(-5px) scale(1.04)}
