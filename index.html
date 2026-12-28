@@ -50,7 +50,56 @@
 <script>
 (async function(){
  const grid=document.getElementById('product-grid');if(!grid)return;
- const images={'Laptop Acer Aspire Lite 14':'https://down-id.img.susercontent.com/file/id-11134207-8224t-mhsjnmxj84jn78','Canon G1010':'https://id.canon/media/image/2024/08/28/1ee95c33df794722bcc9200c233e2d29_PIXMA%2BG1010_2_MegaTankLogo_362x320.png','Printer Canon G2010':'https://jgsuperstore.com/cdn/shop/products/B_450cb25b-1fac-46a3-9eff-33c9728b1b01.jpg?v=1673492819&width=1445','Printer Epson L3211':'https://www.manua.ls/thumbs/products/l/1800572-epson-l3211.jpg','Tinta Epson 003 CMYK':'https://static-01.daraz.lk/p/5e8c2f4cd61d3c761544854e0e51b446.jpg','Keyboard Logitech':'https://www.dateks.lv/images/pic/2400/2400/653/537.jpg','Flashdisk Lexar 8GB':'https://trade.uccaustralia.com.au/productimages/LJDV040008G-BNBNG.jpg','Tenda F3':'https://www.klikglodok.com/toko/38285-thickbox_default/harga-jual-tenda-f3-300mbps-wireless-router.jpg'};
+ const images={
+ 'Laptop Acer Aspire Lite 14':'https://down-id.img.susercontent.com/file/id-11134207-8224t-mhsjnmxj84jn78',
+ 'Canon G1010':'https://modernsave.com/36333-thickbox_default/printer-canon-pixma-g1010.jpg',
+ 'Printer Canon G2010':'https://res.cloudinary.com/itcity-production/image/upload/f_jpg%2Cq_80%2Cw_1000/v1682666509/products/PRD202301003846/skus/n7s4tfxmdeyxjqg284fs.jpg',
+ 'Printer Epson L3211':'https://www.manua.ls/thumbs/products/l/1800572-epson-l3211.jpg',
+ 'Tinta Epson 003 CMYK':'https://down-my.img.susercontent.com/file/0b5808d036ed45eaf5c520e2073212bd',
+ 'Keyboard Logitech':'https://www.dateks.lv/images/pic/2400/2400/653/537.jpg',
+ 'Flashdisk Lexar 8GB':'https://trade.uccaustralia.com.au/productimages/LJDV040008G-BNBNG.jpg',
+ 'Tenda F3':'https://www.klikglodok.com/toko/38285-thickbox_default/harga-jual-tenda-f3-300mbps-wireless-router.jpg',
+ 'TP-Link WN725N':'https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy%2Cf_auto%2Cq_auto%2Ch_600/NI_CATALOG/IMAGES/CIW/2026/2/13/9db65801-6c34-4f8a-bf56-d105b3a958ee_60365_1.jpg',
+ 'TP-Link WN722N':'https://www.tp-link.com/assets/images/products/TL-WN const category=name=>{const n=name.toLowerCase();if(/laptop|vivobook|ideapad|aspire|notebook|monitor|\\blg\\b/.test(n))return'Laptop';if(/printer|epson l\\d|canon g\\d|inforce p58|ribbon/.test(n))return'Printer';if(/tinta|ink|cartridge|canon [0-9]|hp [0-9]|brother bt|epson 00[1348]|epson 664|canon 71/.test(n))return'Tinta';if(/tenda|tp-link|router|lan cat|sf100|rj45|crimping|belden|zimmlink|wn7|switch/.test(n))return'Jaringan';return'Aksesori'};
+ const productImage=name=>{
+  if(images[name])return images[name];
+  const n=name.toLowerCase();
+  if(/flashdisk|jumpdrive|sandisk|lexar/.test(n))return images['Flashdisk Lexar 8GB'];
+  if(/tp-link wn725n/.test(n))return images['TP-Link WN725N'];
+  if(/tp-link wn722n/.test(n))return images['TP-Link WN722N'];
+  if(/tp-link wn727n/.test(n))return images['TP-Link WN725N'];
+  if(/canon g1010/.test(n))return images['Canon G1010'];
+  if(/canon g2010/.test(n))return images['Printer Canon G2010'];
+  if(/epson l1210/.test(n))return images['Epson L1210'];
+  if(/epson l121/.test(n))return images['Epson L121'];
+  if(/epson l3211/.test(n))return images['Epson L3211'];
+  if(/epson l3251/.test(n))return images['Epson L3251'];
+  if(/epson l5290/.test(n))return images['Epson L5290'];
+  if(/canon 745/.test(n))return images['Canon 745 Black'];
+  if(/canon 746/.test(n))return images['Canon 746 Color'];
+  if(/logitech mk120/.test(n))return images['Logitech MK120'];
+  if(/logitech mk220/.test(n))return images['Logitech MK220'];
+  if(/logitech mk235/.test(n))return images['Logitech MK235'];
+  if(/logitech c270/.test(n))return images['Logitech C270'];
+  if(/logitech k120|keyboard logitech/.test(n))return images['Keyboard Logitech'];
+  if(/rexus.*vonix f27/.test(n))return images['Rexus Gaming Vonix F27 + Mic'];
+  if(/tp-link sf1008d|tp-link sf1005d/.test(n))return images['TP-Link SF1008D'];
+  if(/tp-link wr840n/.test(n))return images['TP-Link WR840N'];
+  if(/tenda f3/.test(n))return images['Tenda F3'];
+  if(/epson 003|epson 664/.test(n))return images['Tinta Epson 003 CMYK'];
+  return '';
+ };
+14iru8-82x6005kin-laptop6a2f8e4f51394.jpg',
+ 'HP 14-ep0261TU/ i3-1315U/8GB DDR4/512GB SSD/Win11/14 inch FHD':'https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/92/MTA-183145042/hp_laptop_hp_14-ep0261tu_full01_grk4508s.webp',
+ 'Asus VivoBook GO E1404GA-FHD323M/ Intel Processor i3-N305, 8GB, 512GB, 14 inch, Win11':'https://img.pchome.com.tw/cs/items/DHABH3A900IV5RO/000001_1748416154.jpg',
+ 'Logitech C270':'https://static-data.manualslib.tech/product-images/fe1/448125/logitech-c270-webcam.jpg',
+ 'TP-Link SF1008D':'https://www.lacuracao.pe/media/catalog/product/c/u/cu-tp-a107-100s_1.jpg?bg-color=255%2C255%2C255&canvas=700%3A700&fit=bounds&height=700&quality=85&width=700',
+ 'TP-Link WR840N':'https://www.tp-link.com/assets/images/products/TL-WR840N(UN)5.0-01_normal_20170517030318.jpg',
+ 'Canon 745 Black':'https://down-vn.img.susercontent.com/file/9ae48b168a4575cca82266762143c3a0',
+ 'Canon 745 Black Small':'https://down-vn.img.susercontent.com/file/9ae48b168a4575cca82266762143c3a0',
+ 'Canon 746 Color':'https://down-vn.img.susercontent.com/file/9ae48b168a4575cca82266762143c3a0',
+ 'Canon 746 Color Small':'https://down-vn.img.susercontent.com/file/9ae48b168a4575cca82266762143c3a0'
+};
  const aliases={'Laptop Acer Aspire Lite 14':'Acer Aspire Lite AL14-53M-36GD/ Ci3-1315U/ 8GB DDR4/ 512GB SSD/ Intel Graphics/ 14 inch WUXGA IPS/ Win11/ OHS/ Light Silver','Printer Canon G2010':'Canon G2010','Printer Epson L3211':'Epson L3211','Flashdisk Lexar 8GB':'Lexar JumpDrive V40 8GB'};
  const category=name=>{const n=name.toLowerCase();if(/laptop|vivobook|ideapad|aspire|notebook|monitor|\\blg\\b/.test(n))return'Laptop';if(/printer|epson l\\d|canon g\\d|inforce p58|ribbon/.test(n))return'Printer';if(/tinta|ink|cartridge|canon [0-9]|hp [0-9]|brother bt|epson 00[1348]|epson 664|canon 71/.test(n))return'Tinta';if(/tenda|tp-link|router|lan cat|sf100|rj45|crimping|belden|zimmlink|wn7|switch/.test(n))return'Jaringan';return'Aksesori'};
  const categoryImages={Laptop:images['Laptop Acer Aspire Lite 14'],Printer:images['Printer Epson L3211'],Tinta:images['Tinta Epson 003 CMYK'],Jaringan:images['Tenda F3'],Aksesori:images['Keyboard Logitech']};
