@@ -659,3 +659,38 @@
   }
 }
 
+/* Search results: keep every match in the normal product grid.
+   Only the first match gets a compact blue focus treatment. */
+@media(min-width:651px){
+  #product-grid{
+    grid-auto-flow:row;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    align-items:stretch;
+  }
+  #product-grid .product-card.search-focus{
+    grid-column:auto;
+    grid-row:auto;
+    justify-self:stretch;
+    width:100%;
+    height:116px;
+    min-height:116px;
+    max-height:116px;
+    margin:0;
+    grid-template-columns:94px minmax(0,1fr);
+  }
+  #product-grid .product-card.search-focus .product-visual{
+    height:112px;
+    min-height:0;
+    padding:5px;
+  }
+  #product-grid .product-card.search-focus .product-visual img{
+    width:84px!important;
+    height:84px!important;
+  }
+  #product-grid .product-card.search-focus .product-info{
+    height:112px;
+    min-height:0;
+    padding:7px 9px;
+  }
+}
+
