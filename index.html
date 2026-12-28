@@ -80,7 +80,7 @@
   'mousepad':'https://cdn.multitronic.fi/images/prod/9/3/HA-00126858-1.webp',
   'netline-lan':'https://down-id.img.susercontent.com/file/id-11134207-8224y-mgdea3anbwg851.webp',
   'canon-ch7':'https://down-my.img.susercontent.com/file/0e73b6fe751a152fc239dd85aefa2804',
-  'hp678':'https://th-media.apjonlinecdn.com/catalog/product/L/0/L0S24AA-1_T1679070474.png',
+  'hp678':'https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/4a6998fae71b4cde93ae8d71601dcf53~tplv-o3syd03w52-resize-jpeg%3A800%3A800.jpeg?dr=15584&from=1826719393&idc=maliva&ps=933b5bde&shcp=e1be8f53&shp=6ce186a1&t=555f072d',
   'hp680':'https://in-media.apjonlinecdn.com/catalog/product/X/4/X4E78AA-1_T1680285347.png',
   'hp682':'https://cdn1.npcdn.net/images/61ac6c79f748ea3b1af6ee9b7563eb94_1722852507.jpeg?md5id=ac4e60ea6e45a09da42c7e8fb15ce613&new_height=1000&new_width=1000&type=9&w=1769823883',
   'inforce':'https://img.mbizmarket.co.id/products/thumbs/800x800/2022/05/19/2c76224a22f2e08d6158748efa508da8.jpg',
@@ -128,16 +128,16 @@
   'tp-mr100':'https://cdn.visaovip.com/img/prod/roteador-tp-link-tl-mr100-3g-4g-2-antenas-preto/50553/704740.jpg',
   'tp-switch':'https://down-my.img.susercontent.com/file/sg-11134201-22120-0e88e2v2f3kv10',
   'epson-projector':'https://luma.id/cdn/shop/files/EB-E600-1.png?v=1742191235',
-  'brother-ink':'https://down-th.img.susercontent.com/file/th-11134207-7r98w-lr1jzv8icgjh09',
-  'epson-003':'https://down-id.img.susercontent.com/file/id-11134208-822wh-mn5lsy9p67er94',
-  'epson-664':'https://pegastore.id/media/product_image/1747904672-foto-produk-%2827%29.jpg',
-  'epson-001':'https://down-my.img.susercontent.com/file/my-11134208-820lf-meaxux4nyadea7',
+  'brother-ink':'https://cf.shopee.ph/file/dc2be3d8fac7aba919b32756ca054dfa',
+  'epson-003':'https://mustafacomputers.pk/cdn/shop/files/01_f2c9157f-6ae6-4b6a-b4aa-68b80cc36cb7.jpg?v=1762246973&width=940',
+  'epson-664':'https://img.mbizmarket.co.id/products/thumbs/800x800/2022/09/29/9530f6501af2a697496350dbfba47511.jpg',
+  'epson-001':'https://shop.tti.com.ph/pub/media/catalog/product/cache/f18d17399ec2a2d116deceaa30d318d5/i/n/ink-eps-t03y-all.png',
   'epson-008':'https://tshop.r10s.com/2ba/8e7/36c9/af9a/d0e8/3135/4739/111aefbad20242ac110003.jpg',
-  'canon-745':'https://down-tw.img.susercontent.com/file/b8eccf05919190d7c38f58a1ba3c6a3b',
-  'canon-810':'https://down-id.img.susercontent.com/file/id-11134207-7rbke-madmwv9l2yam1d',
-  'canon-790':'https://img.mbizmarket.co.id/products/thumbs/800x800/2022/10/17/f2957e45b7b6b4d226b320f805cab672.jpg',
+  'canon-745':'https://tshop.r10s.com/5a2/797/56f8/464a/80bd/3fe3/ffd4/112deeba8d0242ac110003.jpg',
+  'canon-810':'https://cdn1.npcdn.net/images/262a4416403a64264378b0dbc656bad8_1728443105.jpeg?md5id=ac4e60ea6e45a09da42c7e8fb15ce613&new_height=1000&new_width=1000&type=9&w=1774836758',
+  'canon-790':'https://down-id.img.susercontent.com/file/id-11134207-8224p-mjxrzt4b474639',
   'canon-71':'https://cdn1.npcdn.net/images/e8182d849dcff905d68ce0f2a725147b_1728445258.webp?from=jpeg&md5id=ac4e60ea6e45a09da42c7e8fb15ce613&new_height=1000&new_width=1000&w=1754384726',
-  'hp-gt':'https://i5.walmartimages.com/asr/d25ab65e-a479-456c-a0ba-d023c5d4b954.496187c0da8774c1333b748184378561.jpeg?odnBg=FFFFFF&odnHeight=612&odnWidth=612',
+  'hp-gt':'https://resources.claroshop.com/medios-plazavip/t1/1731539006KITGT53GT52Mesadetrabajo1jpg',
   'logi-c270':'https://static-data.manualslib.tech/product-images/fe1/448125/logitech-c270-webcam.jpg'
  };
  const category=name=>{
@@ -150,6 +150,19 @@
  };
  const imageFor=name=>{
   const n=name.toLowerCase();
+  if(/tinta epson 003 cmyk/.test(n))return images['epson-003'];
+  if(/tinta epson 664 cmyk/.test(n))return images['epson-664'];
+  if(/tinta epson 001 cmyk/.test(n))return images['epson-001'];
+  if(/tinta epson 008 cmyk/.test(n))return images['epson-008'];
+  if(/tinta canon gi-790 cmyk/.test(n))return images['canon-790'];
+  if(/tinta canon 745\/746/.test(n))return images['canon-745'];
+  if(/tinta canon 810\/811/.test(n))return images['canon-810'];
+  if(/tinta hp 678/.test(n))return images.hp678;
+  if(/tinta hp 680/.test(n))return images.hp680;
+  if(/tinta hp 682/.test(n))return images.hp682;
+  if(/tinta brother bt5000/.test(n))return images['brother-ink'];
+  if(/tinta hp gt52\/gt53/.test(n))return images['hp-gt'];
+  if(/tinta canon 71 cmyk/.test(n))return images['canon-71'];
   if(/technix ep-501/.test(n))return images['technix-ep501'];
   if(/asta gx150/.test(n))return images['rexus-asta'];
   if(/armageddon ak-5661/.test(n))return images.armageddon;
@@ -252,13 +265,35 @@
   if(!match)throw new Error('Data produk tidak ditemukan');
   const rows=JSON.parse(match[1]),seen=new Set(),unique=[];
   for(const row of rows){const key=row[0].trim().toLowerCase();if(seen.has(key))continue;seen.add(key);if(Object.prototype.hasOwnProperty.call(featuredOverrides,row[0]))row[1]=featuredOverrides[row[0]];unique.push(row)}
-  const cards=unique.map(([name,price])=>{
+  const inkGroups=[
+   {key:'epson003',pattern:/epson 003/,name:'Tinta Epson 003 CMYK',price:100000,description:'Satu pilihan produk tinta Epson seri 003. Warna: Black, Cyan, Magenta, Yellow.'},
+   {key:'epson664',pattern:/epson 664/,name:'Tinta Epson 664 CMYK',price:null,description:'Tinta Epson seri 664. Pilihan warna Black, Cyan, Magenta, Yellow.'},
+   {key:'epson001',pattern:/epson 001/,name:'Tinta Epson 001 CMYK',price:null,description:'Tinta Epson seri 001. Pilihan warna Black, Cyan, Magenta, Yellow.'},
+   {key:'epson008',pattern:/epson 008/,name:'Tinta Epson 008 CMYK',price:null,description:'Tinta Epson seri 008. Pilihan warna Black, Cyan, Magenta, Yellow.'},
+   {key:'canon790',pattern:/canon 790/,name:'Tinta Canon GI-790 CMYK',price:null,description:'Tinta Canon GI-790. Pilihan warna Black, Cyan, Magenta, Yellow.'},
+   {key:'canon745746',pattern:/canon 745|canon 746/,name:'Tinta Canon 745/746',price:null,description:'Satu pilihan produk cartridge Canon PG-745 Black dan CL-746 Color.'},
+   {key:'canon810811',pattern:/canon 810|canon 811/,name:'Tinta Canon 810/811',price:null,description:'Satu pilihan produk cartridge Canon PG-810 Black dan CL-811 Color.'},
+   {key:'hp678',pattern:/hp 678/,name:'Tinta HP 678',price:null,description:'Cartridge HP 678 Black dan Color.'},
+   {key:'hp680',pattern:/hp 680/,name:'Tinta HP 680',price:null,description:'Cartridge HP 680 Black dan Color.'},
+   {key:'hp682',pattern:/hp 682/,name:'Tinta HP 682',price:null,description:'Cartridge HP 682 Black dan Color.'},
+   {key:'brotherbt',pattern:/brother bt/,name:'Tinta Brother BT5000 Series',price:null,description:'Satu pilihan keluarga tinta Brother: BTD60BK Black, BT5000C Cyan, BT5000M Magenta, BT5000Y Yellow.'},
+   {key:'hpgt',pattern:/hp gt 5[23]/,name:'Tinta HP GT52/GT53 CMYK',price:null,description:'Satu pilihan set tinta HP GT: GT53 Black, GT52 Cyan, Magenta, Yellow.'},
+   {key:'canon71',pattern:/canon 71/,name:'Tinta Canon 71 CMYK',price:null,description:'Tinta Canon seri 71. Pilihan warna Black, Cyan, Magenta, Yellow.'}
+  ];
+  const groupedRows=[],groupedKeys=new Set();
+  for(const [name,price] of unique){
+   const group=inkGroups.find(item=>item.pattern.test(name.toLowerCase()));
+   if(group){
+    if(!groupedKeys.has(group.key)){groupedKeys.add(group.key);groupedRows.push([group.name,group.price,group.description]);}
+   }else groupedRows.push([name,price,'']);
+  }
+  const cards=groupedRows.map(([name,price,description])=>{
    const cat=category(name),img=imageFor(name);
    const visual=img?'<img src="'+img+'" alt="'+esc(name)+'" loading="lazy" width="300" height="300" onerror="this.remove();this.parentElement.insertAdjacentHTML(\'beforeend\',\'<span class="product-fallback">Foto produk belum tersedia</span>\')">':'<span class="product-fallback">Foto produk belum tersedia</span>';
    return '<article class="product-card" data-category="'+cat+'" data-name="'+esc(name)+'"><div class="product-visual"><span class="product-tag">'+cat+'</span>'+visual+'</div><div class="product-info"><small>PRODUK SKI KOMPUTER</small><h3>'+esc(name)+'</h3><p>Produk '+esc(name)+' tersedia di SKI KOMPUTER.</p><div class="product-bottom"><b>'+rupiah(price)+'</b><button class="add-cart" data-name="'+esc(name)+'" data-category="'+cat+'">+ Keranjang</button></div></div></article>';
   });
   grid.innerHTML=cards.join('');
-  const foot=document.querySelector('.products-foot span');if(foot)foot.textContent=unique.length+' produk dari pricelist ditampilkan · Harga dapat dikonfirmasi admin.';
+  const foot=document.querySelector('.products-foot span');if(foot)foot.textContent=groupedRows.length+' produk pilihan ditampilkan · Varian tinta dikelompokkan berdasarkan seri.';
  }catch(error){grid.innerHTML='<p class="price-empty">Daftar produk belum dapat dimuat. Silakan muat ulang halaman.';console.error(error)}
 })();
 </script>
