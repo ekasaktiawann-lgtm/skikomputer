@@ -132,9 +132,9 @@
  };
  const category=name=>{
   const n=name.toLowerCase();
-  if(/laptop|vivobook|ideapad|aspire|notebook|monitor|\\blg\\b/.test(n))return 'Laptop';
-  if(/printer|epson l\\d|canon g\\d|inforce p58|ribbon/.test(n))return 'Printer';
-  if(/tinta|ink|cartridge|canon [0-9]|hp [0-9]|brother bt|epson 00[1348]|epson 664/.test(n))return 'Tinta';
+  if(/laptop|vivobook|ideapad|aspire|notebook|monitor|\blg\b/.test(n))return 'Laptop';
+  if(/printer|epson l\d|canon g\d|inforce p58|ribbon/.test(n))return 'Printer';
+  if(/tinta|ink|cartridge|canon [0-9]|canon bh-7|canon ch-7|hp [0-9]|brother bt|epson 00[1348]|epson 664/.test(n))return 'Tinta';
   if(/tenda|tp-link|router|lan cat|sf100|rj45|crimping|belden|zimmlink|wn7|switch/.test(n))return 'Jaringan';
   return 'Aksesori';
  };
