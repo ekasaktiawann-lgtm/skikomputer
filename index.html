@@ -265,35 +265,28 @@
   if(!match)throw new Error('Data produk tidak ditemukan');
   const rows=JSON.parse(match[1]),seen=new Set(),unique=[];
   for(const row of rows){const key=row[0].trim().toLowerCase();if(seen.has(key))continue;seen.add(key);if(Object.prototype.hasOwnProperty.call(featuredOverrides,row[0]))row[1]=featuredOverrides[row[0]];unique.push(row)}
-  const inkGroups=[
-   {key:'epson003',pattern:/epson 003/,name:'Tinta Epson 003 CMYK',price:100000,description:'Satu pilihan produk tinta Epson seri 003. Warna: Black, Cyan, Magenta, Yellow.'},
-   {key:'epson664',pattern:/epson 664/,name:'Tinta Epson 664 CMYK',price:null,description:'Tinta Epson seri 664. Pilihan warna Black, Cyan, Magenta, Yellow.'},
-   {key:'epson001',pattern:/epson 001/,name:'Tinta Epson 001 CMYK',price:null,description:'Tinta Epson seri 001. Pilihan warna Black, Cyan, Magenta, Yellow.'},
-   {key:'epson008',pattern:/epson 008/,name:'Tinta Epson 008 CMYK',price:null,description:'Tinta Epson seri 008. Pilihan warna Black, Cyan, Magenta, Yellow.'},
-   {key:'canon790',pattern:/canon 790/,name:'Tinta Canon GI-790 CMYK',price:null,description:'Tinta Canon GI-790. Pilihan warna Black, Cyan, Magenta, Yellow.'},
-   {key:'canon745746',pattern:/canon 745|canon 746/,name:'Tinta Canon 745/746',price:null,description:'Satu pilihan produk cartridge Canon PG-745 Black dan CL-746 Color.'},
-   {key:'canon810811',pattern:/canon 810|canon 811/,name:'Tinta Canon 810/811',price:null,description:'Satu pilihan produk cartridge Canon PG-810 Black dan CL-811 Color.'},
-   {key:'hp678',pattern:/hp 678/,name:'Tinta HP 678',price:null,description:'Cartridge HP 678 Black dan Color.'},
-   {key:'hp680',pattern:/hp 680/,name:'Tinta HP 680',price:null,description:'Cartridge HP 680 Black dan Color.'},
-   {key:'hp682',pattern:/hp 682/,name:'Tinta HP 682',price:null,description:'Cartridge HP 682 Black dan Color.'},
-   {key:'brotherbt',pattern:/brother bt/,name:'Tinta Brother BT5000 Series',price:null,description:'Satu pilihan keluarga tinta Brother: BTD60BK Black, BT5000C Cyan, BT5000M Magenta, BT5000Y Yellow.'},
-   {key:'hpgt',pattern:/hp gt 5[23]/,name:'Tinta HP GT52/GT53 CMYK',price:null,description:'Satu pilihan set tinta HP GT: GT53 Black, GT52 Cyan, Magenta, Yellow.'},
-   {key:'canon71',pattern:/canon 71/,name:'Tinta Canon 71 CMYK',price:null,description:'Tinta Canon seri 71. Pilihan warna Black, Cyan, Magenta, Yellow.'}
-  ];
-  const groupedRows=[],groupedKeys=new Set();
-  for(const [name,price] of unique){
-   const group=inkGroups.find(item=>item.pattern.test(name.toLowerCase()));
-   if(group){
-    if(!groupedKeys.has(group.key)){groupedKeys.add(group.key);groupedRows.push([group.name,group.price,group.description]);}
-   }else groupedRows.push([name,price,'']);
-  }
+  // Setiap varian tinta ditampilkan sebagai produk tersendiri (BK, C, M, Y).
+  // Pricelist menjadi sumber nama dan harga masing-masing warna.
+  const inkColorLabel=name=>{
+   const n=name.toLowerCase();
+   if(/black|\bbk\b/.test(n))return 'Black (BK)';
+   if(/cyan|\bc\b/.test(n))return 'Cyan (C)';
+   if(/magenta|\bm\b/.test(n))return 'Magenta (M)';
+   if(/yellow|\by\b/.test(n))return 'Yellow (Y)';
+   if(/color/.test(n))return 'Color';
+   return '';
+  };
+  const groupedRows=unique.map(([name,price])=>{
+   const color=inkColorLabel(name);
+   return [name,price,color?'Tinta warna '+color+' — '+name:''];
+  });
   const cards=groupedRows.map(([name,price,description])=>{
    const cat=category(name),img=imageFor(name);
    const visual=img?'<img src="'+img+'" alt="'+esc(name)+'" loading="lazy" width="300" height="300" onerror="this.remove();this.parentElement.insertAdjacentHTML(\'beforeend\',\'<span class="product-fallback">Foto produk belum tersedia</span>\')">':'<span class="product-fallback">Foto produk belum tersedia</span>';
    return '<article class="product-card" data-category="'+cat+'" data-name="'+esc(name)+'"><div class="product-visual"><span class="product-tag">'+cat+'</span>'+visual+'</div><div class="product-info"><small>PRODUK SKI KOMPUTER</small><h3>'+esc(name)+'</h3><p>'+esc(description||('Produk '+name+' tersedia di SKI KOMPUTER.'))+'</p><div class="product-bottom"><b>'+rupiah(price)+'</b><button class="add-cart" data-name="'+esc(name)+'" data-category="'+cat+'">+ Keranjang</button></div></div></article>';
   });
   grid.innerHTML=cards.join('');
-  const foot=document.querySelector('.products-foot span');if(foot)foot.textContent=groupedRows.length+' produk pilihan ditampilkan · Varian tinta dikelompokkan berdasarkan seri.';
+  const foot=document.querySelector('.products-foot span');if(foot)foot.textContent=groupedRows.length+' produk pilihan ditampilkan · Setiap warna tinta ditampilkan terpisah sesuai nama dan harga.';
  }catch(error){grid.innerHTML='<p class="price-empty">Daftar produk belum dapat dimuat. Silakan muat ulang halaman.';console.error(error)}
 })();
 </script>
