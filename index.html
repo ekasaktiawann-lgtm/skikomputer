@@ -141,11 +141,13 @@
   'logi-c270':'https://static-data.manualslib.tech/product-images/fe1/448125/logitech-c270-webcam.jpg'
  };
  const category=name=>{
-  const n=name.toLowerCase();
-  if(/laptop|vivobook|ideapad|aspire|notebook|monitor|\blg\b/.test(n))return 'Laptop';
-  if(/printer|epson.*l\d|canon g\d|inforce p58|ribbon/.test(n))return 'Printer';
-  if(/tinta|ink|cartridge|canon [0-9]|canon bh-7|canon ch-7|hp [0-9]|brother bt|epson 00[1348]|epson 664/.test(n))return 'Tinta';
-  if(/tenda|tp-link|router|lan cat|sf100|rj45|crimping|belden|zimmlink|wn7|switch/.test(n))return 'Jaringan';
+  const n=String(name||'').toLowerCase().replace(/\\s+/g,' ').trim();
+  // Perangkat laptop/komputer harus diprioritaskan sebelum aturan tinta HP.
+  if(/laptop|vivobook|ideapad|aspire|notebook|monitor|\\blg\\b|hp\\s*14(?:-|\\s)/.test(n))return 'Laptop';
+  // Router, adapter jaringan, switch, dan seluruh jenis kabel masuk Jaringan.
+  if(/tenda|tp[ -]?link|router|wi[ -]?fi|wn7(?:25|27|22)n|lan|rj45|crimping|belden|zimmlink|switch|kabel|hdmi|usb|dp\\s*-\\s*hdmi|konektor/.test(n))return 'Jaringan';
+  if(/printer|epson.*l\\d|canon g\\d|inforce p58|ribbon/.test(n))return 'Printer';
+  if(/tinta|ink|cartridge|canon [0-9]|canon bh-7|canon ch-7|hp (?:678|680|682)|brother bt|epson 00[1348]|epson 664|hp gt/.test(n))return 'Tinta';
   return 'Aksesori';
  };
  const imageFor=name=>{
