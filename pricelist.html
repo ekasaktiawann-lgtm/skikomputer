@@ -45,5 +45,18 @@ const rupiah=n=>n===null?'Hubungi admin':new Intl.NumberFormat('id-ID',{style:'c
 const search=document.getElementById('search'),body=document.getElementById('rows'),count=document.getElementById('count'),empty=document.getElementById('empty');
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function render(){const q=search.value.trim().toLocaleLowerCase('id');const filtered=products.filter(p=>p[0].toLocaleLowerCase('id').includes(q));body.innerHTML=filtered.map((p,i)=>'<tr><td>'+(i+1)+'</td><td>'+escapeHtml(p[0])+'</td><td>'+rupiah(p[1])+'</td></tr>').join('');count.textContent='Menampilkan '+filtered.length+' dari '+products.length+' produk';empty.hidden=filtered.length>0}
+// Jaga posisi halaman saat kolom pencarian sedang digunakan agar layar tidak meloncat ketika mengetik.
+let searchScrollY = 0;
+let keepSearchPosition = false;
+search.addEventListener('focus',()=>{
+  searchScrollY = window.scrollY;
+  keepSearchPosition = true;
+});
+window.addEventListener('scroll',()=>{
+  if(keepSearchPosition && document.activeElement === search && Math.abs(window.scrollY-searchScrollY)>1){
+    window.scrollTo(0,searchScrollY);
+  }
+},{passive:true});
+search.addEventListener('blur',()=>{keepSearchPosition=false;});
 search.addEventListener('input',render);render();
 </script></body></html>
