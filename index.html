@@ -64,7 +64,7 @@
  const category=name=>{
   const n=name.toLowerCase();
   if(/laptop|vivobook|ideapad|aspire|notebook|monitor/.test(n))return 'Laptop';
-  if(/printer|epson l\\d|canon g\\d|ribbon/.test(n))return 'Printer';
+  if(/printer|epson l\d|canon g\d|ribbon/.test(n))return 'Printer';
   if(/tinta|ink|cartridge|canon [0-9]|hp [0-9]|brother bt|epson 00[1348]|epson 664/.test(n))return 'Tinta';
   if(/tenda|tp-link|router|lan cat|sf100|rj45|crimping|belden|zimmlink|wn7|switch/.test(n))return 'Jaringan';
   return 'Aksesori';
@@ -97,7 +97,7 @@
   const response=await fetch('pricelist.html',{cache:'no-store'});
   if(!response.ok)throw new Error('Pricelist tidak dapat dimuat');
   const source=await response.text();
-  const match=source.match(/const products=(\\[[\\s\\S]*?\\]);/);
+  const match=source.match(/const products=(\[[\s\S]*?\]);/);
   if(!match)throw new Error('Data produk tidak ditemukan');
   const products=JSON.parse(match[1]);
   const cards=featured.map(([name,price,sourceName])=>{
