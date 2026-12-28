@@ -315,7 +315,7 @@
  }catch(error){grid.innerHTML='<p class="price-empty">Daftar produk belum dapat dimuat. Silakan muat ulang halaman.';console.error(error)}
 })();
 </script>
-<div class="toast" id="toast" role="status" aria-live="polite"></div><script src="js/storefront.js?v=20261228-search-uniform-cards-11"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div><script src="js/storefront.js?v=20261228-search-300-square-12"></script>
 <script>
 /* Main hero slider: always advance every 5 seconds in all conditions */
 (function(){const root=document.querySelector('.hero-slider');if(!root)return;const slides=[...root.querySelectorAll('.hero-slide')],dots=[...root.querySelectorAll('.slider-dot')],count=root.querySelector('.slider-count');let active=0;function show(n){active=(n+slides.length)%slides.length;slides.forEach((s,i)=>{s.classList.toggle('is-active',i===active);s.setAttribute('aria-hidden',i===active?'false':'true')});dots.forEach((d,i)=>{d.classList.toggle('is-active',i===active);if(i===active)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current')});if(count)count.textContent=String(active+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0')}root.querySelector('.slider-prev').addEventListener('click',()=>show(active-1));root.querySelector('.slider-next').addEventListener('click',()=>show(active+1));dots.forEach((d,i)=>d.addEventListener('click',()=>show(i)));show(0);setInterval(()=>show(active+1),5000)})();
