@@ -977,3 +977,23 @@
     font-size:8px;
   }
 }
+
+
+/* Center both store identity messages in the top announcement bar. */
+.topline-in{
+  justify-content:center;
+  gap:18px;
+  text-align:center;
+}
+@media(max-width:650px){
+  .topline-in{
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+    height:auto;
+    min-height:28px;
+    padding:5px 0;
+    line-height:1.35;
+  }
+  .topline-in span:last-child{display:inline}
+}
