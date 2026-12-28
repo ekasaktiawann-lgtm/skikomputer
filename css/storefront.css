@@ -561,3 +561,29 @@
   }
   .products .product-card.search-focus .product-bottom{margin-top:6px}
 }
+
+
+/* Ensure the focused search card spans the full desktop product grid */
+@media(min-width:651px){
+  #product-grid .product-card.search-focus{
+    grid-column:1 / -1;
+    grid-row:auto;
+    justify-self:center;
+    width:min(100%,720px);
+    height:170px;
+    min-height:170px;
+    max-height:170px;
+    box-sizing:border-box;
+    grid-template-columns:180px minmax(0,1fr);
+    grid-template-rows:1fr;
+  }
+  #product-grid .product-card.search-focus .product-visual,
+  #product-grid .product-card.search-focus .product-info{
+    min-height:0;
+    height:100%;
+    box-sizing:border-box;
+  }
+  #product-grid .product-card.search-focus .product-info{
+    overflow:hidden;
+  }
+}
