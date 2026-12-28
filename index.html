@@ -236,7 +236,11 @@
   if(/tp-link mr100/.test(n))return images['tp-mr100'];
   if(/tp-link sf1005d|tp-link sf1008d/.test(n))return images['tp-switch'];
   if(/brother bt/.test(n))return images['brother-ink'];
-  if(/epson 003/.test(n))return 'img/tinta-epson-003.png';
+  // Foto botol tunggal Epson 003: satu gambar khusus untuk tiap warna.
+  if(/epson 003.*black|epson 003.*\bbk\b/.test(n))return 'https://www.imageinfo.in/cdn/shop/files/Epson-Ink-003-black_02-1600x1600_60b6d877-bee8-4ca0-8f7c-2bd17f6883c7.jpg?v=1710511695&width=1946';
+  if(/epson 003.*cyan|epson 003.*\bc\b/.test(n))return 'https://sl-dev-s3.s3.amazonaws.com/product/c163d684ea0007fee2338c5968f550f0-1763293764849.webp';
+  if(/epson 003.*magenta|epson 003.*\bm\b/.test(n))return 'https://api-rayashop.freetls.fastly.net/media/catalog/product/cache/4e49ac3a70c0b98a165f3fa6633ffee1/1/n/1nmommc_f3np6iybxikvewhy.png';
+  if(/epson 003.*yellow|epson 003.*\by\b/.test(n))return 'https://www.imageinfo.in/cdn/shop/files/Epson-Ink-003-yellow_02-1600x1600_a0ab1a5c-361c-4719-a761-c4b45bc0a1de.jpg?v=1710511852&width=1100';
   if(/epson 664/.test(n))return images['epson-664'];
   if(/epson 001/.test(n))return images['epson-001'];
   if(/epson 008/.test(n))return images['epson-008'];
