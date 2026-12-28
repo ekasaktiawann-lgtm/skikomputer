@@ -12,7 +12,7 @@
 <div class="topline"><div class="wrap topline-in"><span>SKI KOMPUTER MALANG</span><span>Solusi perangkat kerja, belajar, dan usaha</span></div></div>
 <header class="header"><div class="wrap header-in">
 <a class="brand" href="index.html"><img class="brand-mark" src="img/ski-logo.webp" alt="Logo SKI KOMPUTER"><span><b>SKI KOMPUTER</b><small>TECHNOLOGY STORE</small></span></a>
-<form class="search" id="search-form"><input id="search-input" placeholder="Cari laptop, printer, tinta, aksesori..." aria-label="Cari produk"><button aria-label="Cari">⌕</button></form>
+<div class="search" id="search-form" role="search"><input id="search-input" type="search" autocomplete="off" placeholder="Cari laptop, printer, tinta, aksesori..." aria-label="Cari produk"><button type="button" id="search-button" aria-label="Cari">⌕</button></div>
 <div class="header-actions"><a class="cart-link" href="checkout.html">🛒 <span>Keranjang</span><b id="cart-count">0</b></a><a class="header-wa" href="https://wa.me/6287775019348" target="_blank" rel="noopener">Chat Admin ↗</a></div>
 <button class="menu-toggle" id="menu-toggle" aria-label="Buka menu">☰</button>
 </div>
@@ -313,7 +313,7 @@
  }catch(error){grid.innerHTML='<p class="price-empty">Daftar produk belum dapat dimuat. Silakan muat ulang halaman.';console.error(error)}
 })();
 </script>
-<div class="toast" id="toast" role="status" aria-live="polite"></div><script src="js/storefront.js?v=20261228-featured-images-v2"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div><script src="js/storefront.js?v=20261228-search-fix-3"></script>
 <script>
 /* Main hero slider: always advance every 5 seconds in all conditions */
 (function(){const root=document.querySelector('.hero-slider');if(!root)return;const slides=[...root.querySelectorAll('.hero-slide')],dots=[...root.querySelectorAll('.slider-dot')],count=root.querySelector('.slider-count');let active=0;function show(n){active=(n+slides.length)%slides.length;slides.forEach((s,i)=>{s.classList.toggle('is-active',i===active);s.setAttribute('aria-hidden',i===active?'false':'true')});dots.forEach((d,i)=>{d.classList.toggle('is-active',i===active);if(i===active)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current')});if(count)count.textContent=String(active+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0')}root.querySelector('.slider-prev').addEventListener('click',()=>show(active-1));root.querySelector('.slider-next').addEventListener('click',()=>show(active+1));dots.forEach((d,i)=>d.addEventListener('click',()=>show(i)));show(0);setInterval(()=>show(active+1),5000)})();
