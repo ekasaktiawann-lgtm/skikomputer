@@ -290,7 +290,7 @@
   const cards=groupedRows.map(([name,price,description])=>{
    const cat=category(name),img=imageFor(name);
    const visual=img?'<img src="'+img+'" alt="'+esc(name)+'" loading="lazy" width="300" height="300" onerror="this.remove();this.parentElement.insertAdjacentHTML(\'beforeend\',\'<span class="product-fallback">Foto produk belum tersedia</span>\')">':'<span class="product-fallback">Foto produk belum tersedia</span>';
-   return '<article class="product-card" data-category="'+cat+'" data-name="'+esc(name)+'"><div class="product-visual"><span class="product-tag">'+cat+'</span>'+visual+'</div><div class="product-info"><small>PRODUK SKI KOMPUTER</small><h3>'+esc(name)+'</h3><p>Produk '+esc(name)+' tersedia di SKI KOMPUTER.</p><div class="product-bottom"><b>'+rupiah(price)+'</b><button class="add-cart" data-name="'+esc(name)+'" data-category="'+cat+'">+ Keranjang</button></div></div></article>';
+   return '<article class="product-card" data-category="'+cat+'" data-name="'+esc(name)+'"><div class="product-visual"><span class="product-tag">'+cat+'</span>'+visual+'</div><div class="product-info"><small>PRODUK SKI KOMPUTER</small><h3>'+esc(name)+'</h3><p>'+esc(description||('Produk '+name+' tersedia di SKI KOMPUTER.'))+'</p><div class="product-bottom"><b>'+rupiah(price)+'</b><button class="add-cart" data-name="'+esc(name)+'" data-category="'+cat+'">+ Keranjang</button></div></div></article>';
   });
   grid.innerHTML=cards.join('');
   const foot=document.querySelector('.products-foot span');if(foot)foot.textContent=groupedRows.length+' produk pilihan ditampilkan · Varian tinta dikelompokkan berdasarkan seri.';
