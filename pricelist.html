@@ -5,7 +5,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg"><link rel="stylesheet" href="css/storefront.css?v=20261228-pricelist">
 <style>
-.pricelist-hero{padding:48px 0 30px;background:linear-gradient(120deg,#f3f7ff,#e7f0ff)}.pricelist-hero h1{font:800 clamp(30px,5vw,44px) Manrope;margin:8px 0}.pricelist-hero p{color:#68758b;margin:0}.price-tools{position:sticky;top:0;z-index:20;display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 16px;padding:12px 0;background:#fff;box-shadow:0 8px 14px -14px #15213a}.price-tools input,.price-tools select{min-height:44px;border:1px solid #dce4f1;border-radius:9px;padding:0 13px;background:#fff;color:#15213a;font:inherit}.price-tools input{flex:1;min-width:220px}.price-tools select{min-width:210px}.price-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#68758b;font-size:12px;margin-bottom:12px}.table-wrap{overflow:auto;border:1px solid #e3eaf4;border-radius:14px;background:#fff;box-shadow:0 8px 24px #1d37600b}.price-table{width:100%;border-collapse:collapse;min-width:720px}.price-table th{position:sticky;top:0;background:#173f91;color:#fff;text-align:left;font-size:12px;padding:14px 15px;white-space:nowrap}.price-table td{padding:12px 15px;border-bottom:1px solid #edf1f7;font-size:13px}.price-table tbody tr:nth-child(even){background:#f7faff}.price-table tbody tr:hover{background:#edf5ff}.price-table td:nth-child(3),.price-table td:nth-child(4){white-space:nowrap;font-weight:700;color:#1749b8}.price-table td:nth-child(2){color:#33415a}.stock-zero{color:#a0a7b4!important}.price-empty{padding:28px;text-align:center;color:#68758b}.pricelist-main{padding-bottom:64px}.price-note{margin:14px 0 0;color:#7a869a;font-size:11px}.price-back{display:inline-flex;margin-top:18px;color:#1749b8;font-size:12px;font-weight:800}
+.pricelist-hero{padding:48px 0 30px;background:linear-gradient(120deg,#f3f7ff,#e7f0ff)}.pricelist-hero h1{font:800 clamp(30px,5vw,44px) Manrope;margin:8px 0}.pricelist-hero p{color:#68758b;margin:0}.price-tools{position:sticky;top:0;z-index:20;display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 16px;padding:12px 0;background:#fff;box-shadow:0 8px 14px -14px #15213a}.price-tools input,.price-tools select{min-height:44px;border:1px solid #dce4f1;border-radius:9px;padding:0 13px;background:#fff;color:#15213a;font:inherit}.price-tools input{flex:1;min-width:220px}.price-tools select{min-width:210px}.price-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#68758b;font-size:12px;margin-bottom:12px}.table-wrap{overflow:auto;overflow-anchor:none;border:1px solid #e3eaf4;border-radius:14px;background:#fff;box-shadow:0 8px 24px #1d37600b}.price-table{width:100%;border-collapse:collapse;min-width:720px}.price-table th{position:sticky;top:0;background:#173f91;color:#fff;text-align:left;font-size:12px;padding:14px 15px;white-space:nowrap}.price-table td{padding:12px 15px;border-bottom:1px solid #edf1f7;font-size:13px}.price-table tbody tr:nth-child(even){background:#f7faff}.price-table tbody tr:hover{background:#edf5ff}.price-table td:nth-child(3),.price-table td:nth-child(4){white-space:nowrap;font-weight:700;color:#1749b8}.price-table td:nth-child(2){color:#33415a}.stock-zero{color:#a0a7b4!important}.price-empty{padding:28px;text-align:center;color:#68758b}.pricelist-main{padding-bottom:64px}.price-note{margin:14px 0 0;color:#7a869a;font-size:11px}.price-back{display:inline-flex;margin-top:18px;color:#1749b8;font-size:12px;font-weight:800}
 @media(max-width:650px){.pricelist-hero{padding:34px 0 24px}.price-tools{gap:9px}.price-tools input,.price-tools select{width:100%;min-width:0}.price-table th,.price-table td{padding:11px 12px}.price-table td{font-size:12px}}
 @media(max-width:650px){.table-wrap{overflow-x:hidden;border-radius:9px}.price-table{width:100%;min-width:0;table-layout:fixed}.price-table th{padding:9px 5px;font-size:10px;white-space:normal}.price-table td{padding:8px 5px;font-size:10.5px;line-height:1.35}.price-table th:nth-child(1),.price-table td:nth-child(1){width:8%;text-align:center}.price-table th:nth-child(2),.price-table td:nth-child(2){width:57%;overflow-wrap:anywhere;word-break:normal}.price-table th:nth-child(3),.price-table td:nth-child(3){width:35%;white-space:normal;overflow-wrap:anywhere;font-size:10px}.price-table td:nth-child(3){font-weight:800}.price-meta{font-size:10px;gap:5px}.price-note{font-size:10px}}
 </style></head><body>
@@ -45,11 +45,15 @@ const rupiah=n=>n===null?'Hubungi admin':new Intl.NumberFormat('id-ID',{style:'c
 const search=document.getElementById('search'),body=document.getElementById('rows'),count=document.getElementById('count'),empty=document.getElementById('empty');
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function render(){const q=search.value.trim().toLocaleLowerCase('id');const filtered=products.filter(p=>p[0].toLocaleLowerCase('id').includes(q));body.innerHTML=filtered.map((p,i)=>'<tr><td>'+(i+1)+'</td><td>'+escapeHtml(p[0])+'</td><td>'+rupiah(p[1])+'</td></tr>').join('');count.textContent='Menampilkan '+filtered.length+' dari '+products.length+' produk';empty.hidden=filtered.length>0}
-// Pertahankan posisi scroll tepat sebelum hasil pencarian dirender.
-search.addEventListener('input',()=>{
-  const currentScrollY = window.scrollY;
-  render();
-  requestAnimationFrame(()=>window.scrollTo({top:currentScrollY,left:window.scrollX,behavior:'instant'}));
-});
+// Sisakan ruang setinggi tabel penuh agar halaman tidak memendek dan
+// browser tidak menggeser posisi scroll ketika hasil pencarian menyusut.
+const tableWrap=document.querySelector('.table-wrap');
 render();
+const fullResultsHeight=tableWrap.getBoundingClientRect().height;
+tableWrap.style.minHeight=fullResultsHeight+'px';
+search.addEventListener('input',()=>{
+  const scrollY=window.scrollY;
+  render();
+  window.scrollTo(0,scrollY);
+});
 </script></body></html>
