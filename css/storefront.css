@@ -503,3 +503,15 @@
     object-fit:contain;object-position:center;
   }
 }
+
+
+/* Center the desktop banner with rounded outer corners */
+@media(min-width:651px){
+  .hero-slider{
+    width:min(100% - 48px, 1180px);
+    max-width:1180px;
+    margin:24px auto;
+    border-radius:18px;
+    overflow:hidden;
+  }
+}
