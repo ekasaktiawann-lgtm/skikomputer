@@ -235,6 +235,15 @@
   if(/tenda f3/.test(n))return 'images/Tenda-F3.png';
   if(/tp-link mr100/.test(n))return images['tp-mr100'];
   if(/tp-link sf1005d|tp-link sf1008d/.test(n))return images['tp-switch'];
+  // Foto botol tunggal Brother: tiap kode dan warna memakai gambar sendiri.
+  if(/brother.*bt5000c|bt5000c/.test(n))return 'https://www.brother.com.hk/-/media/ap2/hongkong/products/bt5000c/bt5000-product_1280x1280_c2.jpg?rev=71b336a0e59647ffb6b8de24a6e1f47c';
+  if(/brother.*bt5000m|bt5000m/.test(n))return 'https://bie-p-001.sitecorecontenthub.cloud/api/public/content/dfb8b8504fd0402a9f7042f4145a954c?v=fc31dc04';
+  if(/brother.*bt5000y|bt5000y/.test(n))return 'https://www.brother.in/-/media/ap2/global/productoverviewimages/ps/bt5000y.png?hash=D1B824077931D96823F8DEF8DA57D314&rev=31124cc3905d4a149be16bd7cdc62441';
+  if(/brother.*btd60bk|btd60bk/.test(n))return 'https://www.brother.com.hk/-/media/ap2/hongkong/products/btd60bk/btd60bk-product_1280x1280_2.jpg?hash=44047F6E6CBF47F415B646108BF5678B&rev=4bae3002889d40168b853b3474c77079';
+  if(/brother.*bt.?d100.?bk|bt.?d100.?bk/.test(n))return 'https://cdn-next.cybassets.com/media/W1siZiIsIjE2ODQ1L3Byb2R1Y3RzLzUzNjIzNTE2LzE3Mzg5MTEzMDVfMmE2ODJmZDQ1ZGVjZDAzMTk4NTcucG5nIl1d.png?sha=ec32971791524bed';
+  if(/brother.*bt.?d100.?c|bt.?d100.?c/.test(n))return 'https://colmenero.shop/cdn/shop/files/tinta-brother-bt-d100-cyan.jpg?v=1755555557';
+  if(/brother.*bt.?d100.?m|bt.?d100.?m/.test(n))return 'https://joya.bg/media/catalog/product/cache/6e8e24cc73e2eff11526e72b5f24c033/m/a/mastilena-butilka-brother-magenta-bt-d100m-za-mfc-t930dw-dcp-t830dw-t730dw-dcp-t530dw-dcp-t430w-dcp-t230-5000k--1.jpg';
+  if(/brother.*bt.?d100.?y|bt.?d100.?y/.test(n))return 'https://www.firstshop.co.za/cdn/shop/files/8zccc200340-inkjet-ink-cartridges-1171625775.jpg?v=1749134825&width=1214';
   if(/brother bt/.test(n))return images['brother-ink'];
   // Foto botol tunggal Epson 003: satu gambar khusus untuk tiap warna.
   if(/epson 003.*black|epson 003.*\bbk\b/.test(n))return 'https://www.imageinfo.in/cdn/shop/files/Epson-Ink-003-black_02-1600x1600_60b6d877-bee8-4ca0-8f7c-2bd17f6883c7.jpg?v=1710511695&width=1946';
@@ -246,8 +255,18 @@
   if(/epson 008/.test(n))return images['epson-008'];
   if(/canon 745|canon 746/.test(n))return images['canon-745'];
   if(/canon 810|canon 811/.test(n))return images['canon-810'];
+  // Canon GI-790: foto botol terpisah untuk BK, C, M, dan Y.
+  if(/canon 790.*black|canon 790.*\bbk\b/.test(n))return 'https://mucincuongphat.com/Image/Picture/Canon/Muc_ink/Canon%20GI-790Bk.jpg';
+  if(/canon 790.*cyan|canon 790.*\bc\b/.test(n))return 'https://www.bbassets.com/media/uploads/p/xl/40339993_1-canon-pixma-ink-gi-790-pack-of-1-ink-bottle-0672c003af-cyan.jpg';
+  if(/canon 790.*magenta|canon 790.*\bm\b/.test(n))return 'https://mustafacomputers.pk/cdn/shop/files/original-imahkbrfzkcqusvz.jpg?v=1772824522&width=1445';
+  if(/canon 790.*yellow|canon 790.*\by\b/.test(n))return 'https://media.tatacroma.com/Croma%20Assets/Computers%20Peripherals/Printers%20and%20Scanners/Images/8993355366430.png';
   if(/canon 790/.test(n))return images['canon-790'];
   if(/canon 71/.test(n))return images['canon-71'];
+  // HP GT52 hanya tersedia warna C/M/Y; hitam pada seri ini menggunakan GT53.
+  if(/hp gt\s*52.*cyan|hp gt52.*\bc\b/.test(n))return 'https://images.tcdn.com.br/img/img_prod/872390/kit_garrafa_de_tinta_hp_gt_9f3n4al_para_smart_tank_4_cores_1677_6_7ce32b62989e244398618eb1a962bb70.jpg';
+  if(/hp gt\s*52.*magenta|hp gt52.*\bm\b/.test(n))return 'https://br-media.hptiendaenlinea.com/catalog/product/a/z/azure_9f3n4al_imagendoproduto5.jpg';
+  if(/hp gt\s*52.*yellow|hp gt52.*\by\b/.test(n))return 'https://impresorasmexico.mx/cdn/shop/files/M0H56AL_1.png?v=1718135518&width=1946';
+  if(/hp gt\s*53.*black|hp gt53.*\bbk\b/.test(n))return 'https://media.tatacroma.com/Croma%20Assets/Computers%20Peripherals/Toners%20and%20Ink%20Cartridges/Images/303032_yhpall.png';
   if(/hp gt 5[23]/.test(n))return images['hp-gt'];
   if(/canon bh-7/.test(n))return images['canon-bh7'];
   if(/canon ch-7/.test(n))return images['canon-ch7'];
