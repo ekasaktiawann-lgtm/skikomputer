@@ -49,69 +49,151 @@
 <footer id="kontak"><div class="wrap footer-in"><a class="brand brand-footer" href="#home"><img class="brand-mark" src="img/ski-logo.webp" alt="Logo SKI KOMPUTER"><span><b>SKI KOMPUTER</b><small>TECHNOLOGY STORE</small></span></a><p>Laptop, printer, tinta, aksesori, dan kebutuhan komputer Anda.</p><div class="footer-links"><a href="#kategori">Kategori</a><a href="#produk">Produk</a><a href="checkout.html">Checkout</a><a href="https://wa.me/6287775019348" target="_blank" rel="noopener">WhatsApp</a></div><small>© 2026 SKI KOMPUTER Malang. Semua hak dilindungi.</small></div></footer>
 <script>
 (async function(){
- const grid=document.getElementById('product-grid');
- if(!grid)return;
+ const grid=document.getElementById('product-grid'); if(!grid)return;
+ // Foto produk ditautkan berdasarkan model/seri yang ditemukan.
  const images={
-  'Laptop Acer Aspire Lite 14':'https://down-id.img.susercontent.com/file/id-11134207-8224t-mhsjnmxj84jn78',
-  'Canon G1010':'https://modernsave.com/36333-thickbox_default/printer-canon-pixma-g1010.jpg',
-  'Printer Canon G2010':'https://res.cloudinary.com/itcity-production/image/upload/f_jpg%2Cq_80%2Cw_1000/v1682666509/products/PRD202301003846/skus/n7s4tfxmdeyxjqg284fs.jpg',
-  'Printer Epson L3211':'https://www.manua.ls/thumbs/products/l/1800572-epson-l3211.jpg',
-  'Tinta Epson 003 CMYK':'https://down-my.img.susercontent.com/file/0b5808d036ed45eaf5c520e2073212bd',
-  'Keyboard Logitech':'https://www.dateks.lv/images/pic/2400/2400/653/537.jpg',
-  'Flashdisk Lexar 8GB':'https://trade.uccaustralia.com.au/productimages/LJDV040008G-BNBNG.jpg',
-  'Tenda F3':'https://www.klikglodok.com/toko/38285-thickbox_default/harga-jual-tenda-f3-300mbps-wireless-router.jpg'
+  'tp-w725':'https://down-id.img.susercontent.com/file/cea2ef7d5ac6c9b157c1202eeb2ff241',
+  'tp-w722':'https://www.tp-link.com/assets/images/products/TL-WN722N_V3-01_normal_20170914092439.jpg',
+  'sandisk':'https://www.fotodelrecuerdo.com.mx/cdn/shop/files/SDCZ50-032G_1000x_crop_center.jpg?v=1695310259',
+  'lexar':'https://static.wixstatic.com/media/211944_3afa7f321fb8417791988bd2fdf82990~mv2.jpg/v1/fill/w_980%2Ch_980%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/211944_3afa7f321fb8417791988bd2fdf82990~mv2.jpg',
+  'asta':'https://down-id.img.susercontent.com/file/id-11134207-7rase-m3rf5wv7n7qmb5',
+  'h111':'https://gitec.ge/images/thumbs/0066045_l981-000593_550.jpeg',
+  'vonix':'https://down-id.img.susercontent.com/file/id-11134207-8224p-mh8oyzqujdaga4',
+  'usb-printer':'https://down-id.img.susercontent.com/file/id-11134207-7rbke-madmwv9l2yam1d',
+  'dp-hdmi':'https://plazait.co.id/uploads/products/gallery/vention-had-kabel-converter-dp-to-hdmi-1-5m-black-1763376433-819.jpg',
+  'power':'https://down-id.img.susercontent.com/file/id-11134207-7r98x-ln4bhaxhzjj867',
+  'rj45':'https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/95/MTA-42173474/br-m036969-08138_belden-connector-utp-lan-rj45-cat-5e-original-per-50-pcs_full01.jpg',
+  'nyk':'https://down-id.img.susercontent.com/file/id-11134207-822wq-mloedyz67mkhd9',
+  'k120':'https://cs-a.ecimg.tw/items/QABF0ZA9008V5MZ/000001_1772668135.jpg',
+  'k380':'https://cdn.officestationery.co.uk/products/EXR8LO920007580-1320600-500/logitech-k380-multidevice-bluetooth-qwerty-english-bluetooth-keyboard-dark-grey-8lo920007580.jpg',
+  'mk120':'https://www.tnc.com.vn/uploads/product/XUYEN_092020/Logitech-MK120-1.jpg',
+  'mk220':'https://dojiw2m9tvv09.cloudfront.net/48881/product/kit-inalambrico-teclado-mouse-logitech-mk220-d_nq_np_616530-mpe31254222584_062019-f1417.jpg',
+  'mk235':'https://www.tecnocraft.com/images/0000000000408435000227667920-007901--2-.png',
+  'mouse-logi':'https://down-id.img.susercontent.com/file/id-11134207-7rasl-m4sn1otvpjpy59',
+  'm196':'https://gitec.ge/images/thumbs/0079674_l910-007459_550.jpeg',
+  'acer':'https://down-id.img.susercontent.com/file/id-11134207-8224t-mhsjnmxj84jn78',
+  'lenovo':'https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/103/MTA-184706256/lenovo_full02_7cf92f0e.webp',
+  'asus-e410':'https://down-my.img.susercontent.com/file/sg-11134202-23020-13a5pcx1aknvb6',
+  'asus-e1404ga':'https://down-id.img.susercontent.com/file/id-11134207-822ws-mndixn0c3vutd5',
+  'asus-e1404ta':'https://down-id.img.susercontent.com/file/id-11134207-822ws-mlspwyw6ucck84',
+  'asus-a1404':'https://www.agres.id/_next/image?q=75&url=https%3A%2F%2Fres.cloudinary.com%2Fdbuug9eey%2Fimage%2Fupload%2Fv1775891945%2Fproducts%2Fvikmpuc38q3nttegxo3q.jpg&w=3840',
+  'hp-laptop':'https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/92/MTA-183145042/hp_laptop_hp_14-ep0261tu_full01_grk4508s.webp',
+  'epson-l121':'https://www.kharismakencana.com/image-product/img26717-1761279932.png',
+  'epson-l1210':'https://myhartono.com/images/detailed/363/L1210.jpg',
+  'epson-l3211':'https://www.manua.ls/thumbs/products/l/1800572-epson-l3211.jpg',
+  'epson-l3251':'https://allsport.mu/cdn/shop/files/C11CJ67409_1200x1200.jpg?v=1721813092',
+  'epson-l5290':'https://www.epson-middleeast.com/_next/image?q=75&url=https%3A%2F%2Fcdn-eu.aglty.io%2Fepson%2Fproductimages%2F30255-productpicture-hires-en-l5290_main.png&w=2048',
+  'canon-g1010':'https://modernsave.com/36333-thickbox_default/printer-canon-pixma-g1010.jpg',
+  'canon-g2010':'https://uvkart.com/static/uploads/products/4968ef30-54b8-44e8-a60c-bd82d980bfa9.webp?v=1780729765',
+  'epson-ribbon':'https://cf.shopee.co.id/file/deba18db9303f0f8234e34273b672af0',
+  'epson-lx310':'https://cf.shopee.co.id/file/deba18db9303f0f8234e34273b672af0',
+  'tenda-f3':'https://www.klikglodok.com/toko/38285-thickbox_default/harga-jual-tenda-f3-300mbps-wireless-router.jpg',
+  'tp-wr840':'https://eproma.lt/11378-large_default/tp-link-wrl-router-tl-wr840n-10100-4p-300mbps.jpg',
+  'tp-mr100':'https://cdn.visaovip.com/img/prod/roteador-tp-link-tl-mr100-3g-4g-2-antenas-preto/50553/704740.jpg',
+  'tp-switch':'https://down-my.img.susercontent.com/file/sg-11134201-22120-0e88e2v2f3kv10',
+  'epson-projector':'https://luma.id/cdn/shop/files/EB-E600-1.png?v=1742191235',
+  'brother-ink':'https://down-th.img.susercontent.com/file/th-11134207-7r98w-lr1jzv8icgjh09',
+  'epson-003':'https://down-id.img.susercontent.com/file/id-11134208-822wh-mn5lsy9p67er94',
+  'epson-664':'https://pegastore.id/media/product_image/1747904672-foto-produk-%2827%29.jpg',
+  'epson-001':'https://down-my.img.susercontent.com/file/my-11134208-820lf-meaxux4nyadea7',
+  'epson-008':'https://tshop.r10s.com/2ba/8e7/36c9/af9a/d0e8/3135/4739/111aefbad20242ac110003.jpg',
+  'canon-745':'https://down-tw.img.susercontent.com/file/b8eccf05919190d7c38f58a1ba3c6a3b',
+  'canon-810':'https://down-id.img.susercontent.com/file/id-11134207-7rbke-madmwv9l2yam1d',
+  'canon-790':'https://img.mbizmarket.co.id/products/thumbs/800x800/2022/10/17/f2957e45b7b6b4d226b320f805cab672.jpg',
+  'canon-71':'https://cdn1.npcdn.net/images/e8182d849dcff905d68ce0f2a725147b_1728445258.webp?from=jpeg&md5id=ac4e60ea6e45a09da42c7e8fb15ce613&new_height=1000&new_width=1000&w=1754384726',
+  'hp-gt':'https://i5.walmartimages.com/asr/d25ab65e-a479-456c-a0ba-d023c5d4b954.496187c0da8774c1333b748184378561.jpeg?odnBg=FFFFFF&odnHeight=612&odnWidth=612',
+  'canon-bhch':'https://5.imimg.com/data5/SELLER/Doc/2024/6/431061201/KU/TG/PM/41916842/head-pdf.pdf',
+  'logi-c270':'https://static-data.manualslib.tech/product-images/fe1/448125/logitech-c270-webcam.jpg'
  };
  const category=name=>{
   const n=name.toLowerCase();
-  if(/laptop|vivobook|ideapad|aspire|notebook|monitor/.test(n))return 'Laptop';
-  if(/printer|epson l\d|canon g\d|ribbon/.test(n))return 'Printer';
+  if(/laptop|vivobook|ideapad|aspire|notebook|monitor|\\blg\\b/.test(n))return 'Laptop';
+  if(/printer|epson l\\d|canon g\\d|inforce p58|ribbon/.test(n))return 'Printer';
   if(/tinta|ink|cartridge|canon [0-9]|hp [0-9]|brother bt|epson 00[1348]|epson 664/.test(n))return 'Tinta';
   if(/tenda|tp-link|router|lan cat|sf100|rj45|crimping|belden|zimmlink|wn7|switch/.test(n))return 'Jaringan';
   return 'Aksesori';
  };
  const imageFor=name=>{
-  if(images[name])return images[name];
   const n=name.toLowerCase();
-  if(/lexar|flashdisk|sandisk/.test(n))return images['Flashdisk Lexar 8GB'];
-  if(/tenda f3/.test(n))return images['Tenda F3'];
-  if(/canon g1010/.test(n))return images['Canon G1010'];
-  if(/canon g2010/.test(n))return images['Printer Canon G2010'];
-  if(/epson l3211/.test(n))return images['Printer Epson L3211'];
-  if(/epson 003/.test(n))return images['Tinta Epson 003 CMYK'];
-  if(/logitech k120|keyboard logitech/.test(n))return images['Keyboard Logitech'];
+  if(/wn725n/.test(n))return images['tp-w725'];
+  if(/wn722n/.test(n))return images['tp-w722'];
+  if(/wn727n/.test(n))return '';
+  if(/sandisk/.test(n))return images.sandisk;
+  if(/lexar|jumpdrive/.test(n))return images.lexar;
+  if(/asta gx150/.test(n))return images.asta;
+  if(/h111/.test(n))return images.h111;
+  if(/vonix f27/.test(n))return images.vonix;
+  if(/usb printer|usb - usb/.test(n))return images['usb-printer'];
+  if(/dp - hdmi/.test(n))return images['dp-hdmi'];
+  if(/hdmi/.test(n))return images['dp-hdmi'];
+  if(/kabel power/.test(n))return images.power;
+  if(/rj45/.test(n))return images.rj45;
+  if(/belden|zimmlink|lan cat|kabel lan/.test(n))return images.rj45;
+  if(/nyk converter/.test(n))return images.nyk;
+  if(/logitech k120|keyboard logitech/.test(n))return images.k120;
+  if(/logitech k380/.test(n))return images.k380;
+  if(/logitech mk120/.test(n))return images.mk120;
+  if(/logitech mk220/.test(n))return images.mk220;
+  if(/logitech mk235/.test(n))return images.mk235;
+  if(/logitech m90|logitech b100|logitech m170|logitech m171/.test(n))return images['mouse-logi'];
+  if(/logitech m185|logitech m196|logitech m240/.test(n))return images.m196;
+  if(/logitech m331/.test(n))return images.m196;
+  if(/logitech c270/.test(n))return images['logi-c270'];
+  if(/acer aspire lite/.test(n))return images.acer;
+  if(/lenovo ideapad/.test(n))return images.lenovo;
+  if(/e410k/.test(n))return images['asus-e410'];
+  if(/e1404ga/.test(n))return images['asus-e1404ga'];
+  if(/e1404ta/.test(n))return images['asus-e1404ta'];
+  if(/a1404vap/.test(n))return images['asus-a1404'];
+  if(/hp 14-ep0261/.test(n))return images['hp-laptop'];
+  if(/epson l1210/.test(n))return images['epson-l1210'];
+  if(/epson l121/.test(n))return images['epson-l121'];
+  if(/epson l3211/.test(n))return images['epson-l3211'];
+  if(/epson l3251/.test(n))return images['epson-l3251'];
+  if(/epson l5290/.test(n))return images['epson-l5290'];
+  if(/canon g1010/.test(n))return images['canon-g1010'];
+  if(/canon g2010/.test(n))return images['canon-g2010'];
+  if(/epson ribbon/.test(n))return images['epson-ribbon'];
+  if(/epson eb e600/.test(n))return images['epson-projector'];
+  if(/tp-link wr840n/.test(n))return images['tp-wr840'];
+  if(/tenda n301/.test(n))return '';
+  if(/tenda f3/.test(n))return images['tenda-f3'];
+  if(/tp-link mr100/.test(n))return images['tp-mr100'];
+  if(/tp-link sf1005d|tp-link sf1008d/.test(n))return images['tp-switch'];
+  if(/brother bt/.test(n))return images['brother-ink'];
+  if(/epson 003/.test(n))return images['epson-003'];
+  if(/epson 664/.test(n))return images['epson-664'];
+  if(/epson 001/.test(n))return images['epson-001'];
+  if(/epson 008/.test(n))return images['epson-008'];
+  if(/canon 745|canon 746/.test(n))return images['canon-745'];
+  if(/canon 810|canon 811/.test(n))return images['canon-810'];
+  if(/canon 790/.test(n))return images['canon-790'];
+  if(/canon 71/.test(n))return images['canon-71'];
+  if(/hp gt 5[23]/.test(n))return images['hp-gt'];
+  if(/canon bh-7|canon ch-7/.test(n))return images['canon-bhch'];
   return '';
  };
- const featured=[
-  ['Laptop Acer Aspire Lite 14',9400000,'Acer Aspire Lite AL14-53M-36GD/ Ci3-1315U/ 8GB DDR4/ 512GB SSD/ Intel Graphics/ 14 inch WUXGA IPS/ Win11/ OHS/ Light Silver'],
-  ['Canon G1010',1250000,'Canon G1010'],
-  ['Printer Canon G2010',1850000,'Canon G2010'],
-  ['Printer Epson L3211',2250000,'Epson L3211'],
-  ['Tinta Epson 003 CMYK',100000,'Epson 003 Black'],
-  ['Keyboard Logitech',null,'Logitech K120'],
-  ['Flashdisk Lexar 8GB',75000,'Lexar JumpDrive V40 8GB'],
-  ['Tenda F3',170000,'Tenda F3']
- ];
+ const featuredOverrides={
+  'Acer Aspire Lite AL14-53M-36GD/ Ci3-1315U/ 8GB DDR4/ 512GB SSD/ Intel Graphics/ 14 inch WUXGA IPS/ Win11/ OHS/ Light Silver':9400000,
+  'Canon G1010':1250000,'Canon G2010':1850000,'Epson L3211':2250000,
+  'Epson 003 Black':100000,'Lexar JumpDrive V40 8GB':75000,'Tenda F3':170000
+ };
  const rupiah=n=>n==null?'Hubungi admin':'Rp '+new Intl.NumberFormat('id-ID').format(n);
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  try{
-  const response=await fetch('pricelist.html',{cache:'no-store'});
-  if(!response.ok)throw new Error('Pricelist tidak dapat dimuat');
-  const source=await response.text();
-  const match=source.match(/const products=(\[[\s\S]*?\]);/);
+  const response=await fetch('pricelist.html',{cache:'no-store'});if(!response.ok)throw new Error('Pricelist tidak dapat dimuat');
+  const source=await response.text(),match=source.match(/const products=(\[[\s\S]*?\]);/);
   if(!match)throw new Error('Data produk tidak ditemukan');
-  const products=JSON.parse(match[1]);
-  const cards=featured.map(([name,price,sourceName])=>{
+  const rows=JSON.parse(match[1]),seen=new Set(),unique=[];
+  for(const row of rows){const key=row[0].trim().toLowerCase();if(seen.has(key))continue;seen.add(key);if(Object.prototype.hasOwnProperty.call(featuredOverrides,row[0]))row[1]=featuredOverrides[row[0]];unique.push(row)}
+  const cards=unique.map(([name,price])=>{
    const cat=category(name),img=imageFor(name);
    const visual=img?'<img src="'+img+'" alt="'+esc(name)+'" loading="lazy" width="300" height="300" onerror="this.remove();this.parentElement.insertAdjacentHTML(\'beforeend\',\'<span class="product-fallback">Foto produk belum tersedia</span>\')">':'<span class="product-fallback">Foto produk belum tersedia</span>';
-   return '<article class="product-card" data-category="'+cat+'" data-name="'+esc(name)+'"><div class="product-visual"><span class="product-tag">'+cat+'</span>'+visual+'</div><div class="product-info"><small>PRODUK SKI KOMPUTER</small><h3>'+esc(name)+'</h3><p>Produk pilihan SKI KOMPUTER.</p><div class="product-bottom"><b>'+rupiah(price)+'</b><button class="add-cart" data-name="'+esc(name)+'" data-category="'+cat+'">+ Keranjang</button></div></div></article>';
+   return '<article class="product-card" data-category="'+cat+'" data-name="'+esc(name)+'"><div class="product-visual"><span class="product-tag">'+cat+'</span>'+visual+'</div><div class="product-info"><small>PRODUK SKI KOMPUTER</small><h3>'+esc(name)+'</h3><p>Produk '+esc(name)+' tersedia di SKI KOMPUTER.</p><div class="product-bottom"><b>'+rupiah(price)+'</b><button class="add-cart" data-name="'+esc(name)+'" data-category="'+cat+'">+ Keranjang</button></div></div></article>';
   });
   grid.innerHTML=cards.join('');
-  const foot=document.querySelector('.products-foot span');
-  if(foot)foot.textContent=featured.length+' produk pilihan tersedia · '+products.length+' produk di pricelist.';
- }catch(error){
-  grid.innerHTML='<p class="price-empty">Produk pilihan belum dapat dimuat. Silakan muat ulang halaman.</p>';
-  console.error(error);
- }
+  const foot=document.querySelector('.products-foot span');if(foot)foot.textContent=unique.length+' produk dari pricelist ditampilkan · Harga dapat dikonfirmasi admin.';
+ }catch(error){grid.innerHTML='<p class="price-empty">Daftar produk belum dapat dimuat. Silakan muat ulang halaman.';console.error(error)}
 })();
 </script>
 <div class="toast" id="toast" role="status" aria-live="polite"></div><script src="js/storefront.js?v=20261228-featured-images-v2"></script>
