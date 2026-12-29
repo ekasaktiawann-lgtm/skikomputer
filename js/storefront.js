@@ -40,7 +40,23 @@ const runSearch=(shouldScroll=false)=>{
   if(shouldScroll&&q&&shown)requestAnimationFrame(scrollToFirstResult);
 };
 if(input){
-  input.addEventListener("input",()=>{clearTimeout(searchTimer);runSearch(false)});
+  // Keep the current viewport fixed while live-search filtering changes card visibility.
+  if(searchGrid)searchGrid.style.overflowAnchor="none";
+  input.addEventListener("input",()=>{
+    clearTimeout(searchTimer);
+    const scrollX=window.scrollX;
+    const scrollY=window.scrollY;
+    runSearch(false);
+    // Restore immediately after layout so typing never jumps the page to the top.
+    const root=document.documentElement;
+    const previousBehavior=root.style.scrollBehavior;
+    root.style.scrollBehavior="auto";
+    window.scrollTo(scrollX,scrollY);
+    requestAnimationFrame(()=>{
+      window.scrollTo(scrollX,scrollY);
+      root.style.scrollBehavior=previousBehavior;
+    });
+  });
   input.addEventListener("change",()=>runSearch(false));
   input.addEventListener("keydown",e=>{
     if(e.key==="Enter"){e.preventDefault();e.stopPropagation();runSearch(true)}
