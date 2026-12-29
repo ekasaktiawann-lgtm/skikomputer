@@ -999,3 +999,18 @@
   }
   .topline-in span:last-child{display:inline}
 }
+
+
+/* Enlarge category illustrations */
+.category-art{
+  width:176px;
+  height:140px;
+  top:8px;
+  right:8px;
+}
+@media(max-width:900px){
+  .category-art{width:154px;height:124px;right:6px;top:8px}
+}
+@media(max-width:650px){
+  .category-art{width:136px;height:108px;right:3px;top:7px}
+}
