@@ -5,7 +5,7 @@ import vm from "node:vm";
 
 const indexPath="index.html";
 const pricePath="pricelist.html";
-const html=await fs.readFile(indexPath,"utf8");
+let html=await fs.readFile(indexPath,"utf8");
 const price=await fs.readFile(pricePath,"utf8");
 const rowsMatch=price.match(/const products=(\[[\s\S]*?\]);/);
 const imagesMatch=html.match(/const images=(\{[\s\S]*?\n \});/);
