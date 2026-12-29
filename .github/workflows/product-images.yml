@@ -1,0 +1,39 @@
+name: Sync product images
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/product-images.yml"
+      - "scripts/sync-product-images.mjs"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sync-product-images
+  cancel-in-progress: false
+jobs:
+  download-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: \${{ secrets.GITHUB_TOKEN }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download matching product photos
+        run: node scripts/sync-product-images.mjs
+      - name: Commit local product images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html images/products
+          if git diff --cached --quiet; then
+            echo "No product images or references changed."
+          else
+            git commit -m "Download and add product images"
+            git push origin main
+          fi
