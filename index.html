@@ -146,9 +146,10 @@
   if(/laptop|vivobook|ideapad|aspire|notebook|monitor|\blg\b|hp\s*14(?:-|\s)/.test(n))return 'Laptop';
   // Printer Epson seri L dan Canon seri G selalu masuk kategori Printer.
   if(/\b(?:epson\s*(?:ecotank\s*)?l\s*\d{3,4}|canon\s*g\s*\d{3,4})\b/.test(n))return 'Printer';
-  if(/printer|epson ribbon|ribbon cartridge|ribbon pack/.test(n))return 'Printer';
-  // Netline USB Printer 3m/5m dan Kabel Power Radio Printer (Angka 8) masuk Aksesori.
+  // Pengecualian Netline dan kabel power sudah ditangani di atas.
   if(/netline|kabel power/.test(n))return 'Aksesori';
+  // Printer Epson dan Canon.
+  if(/printer|epson ribbon|ribbon cartridge|ribbon pack/.test(n))return 'Printer';
   // Router, adapter jaringan, switch, dan kabel jaringan masuk Jaringan.
   if(/tenda|tp[ -]?link|router|wi[ -]?fi|wn7(?:25|27|22)n|lan|rj45|crimping|belden|zimmlink|switch|kabel|hdmi|usb|dp\s*-\s*hdmi|konektor/.test(n))return 'Jaringan';
   if(/tinta|ink|cartridge|canon [0-9]|canon bh-7|canon ch-7|hp (?:678|680|682)|brother bt|epson 00[1348]|epson 664|hp gt/.test(n))return 'Tinta';
